@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <!-- Sample screen for the kit's example films: one inspection being filled in. Replace it with real captures. -->
+  <rect width="1600" height="900" fill="#F5F5F2"/>
+  <rect width="240" height="900" fill="#FFFFFF"/>
+  <rect x="240" width="1" height="900" fill="#E2E2DC"/>
+  <rect x="28" y="26" width="22" height="22" fill="#FF7A1A"/>
+  <text x="62" y="45" font-size="22" font-weight="700" fill="#111111">Fieldnote</text>
+  <rect x="16" y="96" width="208" height="40" fill="#111111"/>
+  <text x="32" y="122" font-size="16" font-weight="600" fill="#FFFFFF">Inspections</text>
+  <text x="32" y="168" font-size="16" fill="#55554F">Reports</text>
+  <text x="32" y="212" font-size="16" fill="#55554F">Team</text>
+  <text x="32" y="256" font-size="16" fill="#55554F">Settings</text>
+  <rect x="241" width="1359" height="72" fill="#FFFFFF"/>
+  <rect x="241" y="72" width="1359" height="1" fill="#E2E2DC"/>
+  <text x="280" y="46" font-size="26" font-weight="700" fill="#111111">Roof · 14 Harbor Street</text>
+  <text x="1560" y="45" font-size="15" fill="#77776F" text-anchor="end">12 May · M. Okafor</text>
+
+  <rect x="280" y="112" width="620" height="420" fill="#FFFFFF" stroke="#E2E2DC"/>
+  <text x="312" y="156" font-size="20" font-weight="700" fill="#111111">Checklist</text>
+  <g font-size="18" fill="#111111">
+    <rect x="312" y="196" width="28" height="28" fill="#111111"/><path d="M319 210l5 6 10-12" fill="none" stroke="#FFFFFF" stroke-width="3"/><text x="360" y="217">Tiles and flashing</text>
+    <rect x="312" y="266" width="28" height="28" fill="#111111"/><path d="M319 280l5 6 10-12" fill="none" stroke="#FFFFFF" stroke-width="3"/><text x="360" y="287">Gutters clear</text>
+    <rect x="312" y="336" width="28" height="28" fill="#111111"/><path d="M319 350l5 6 10-12" fill="none" stroke="#FFFFFF" stroke-width="3"/><text x="360" y="357">Chimney stack</text>
+    <rect x="313" y="407" width="26" height="26" fill="#FFFFFF" stroke="#111111" stroke-width="2"/><text x="360" y="427" fill="#55554F">Skylight seals</text>
+  </g>
+  <text x="312" y="496" font-size="15" fill="#77776F">3 of 4 checked</text>
+
+  <rect x="940" y="112" width="620" height="280" fill="#FFFFFF" stroke="#E2E2DC"/>
+  <text x="968" y="156" font-size="20" font-weight="700" fill="#111111">Photos</text>
+  <rect x="968" y="176" width="260" height="186" fill="#D5DBD6"/>
+  <path d="M968 320l70-74 54 50 46-34 90 78v22H968z" fill="#AEB8B0"/>
+  <path d="M1040 262l58-44 62 44" fill="none" stroke="#7B877E" stroke-width="6"/>
+  <rect x="1252" y="176" width="260" height="186" fill="#FAFAF8" stroke="#B9B9B1" stroke-dasharray="6 6"/>
+  <text x="1382" y="275" font-size="16" fill="#77776F" text-anchor="middle">Add a photo</text>
+
+  <rect x="940" y="420" width="620" height="212" fill="#FFFFFF" stroke="#E2E2DC"/>
+  <text x="968" y="464" font-size="20" font-weight="700" fill="#111111">Notes</text>
+  <text x="968" y="512" font-size="18" fill="#111111">Cracked tile near the chimney.</text>
+  <text x="968" y="544" font-size="18" fill="#111111">Flashing lifted on the north side.</text>
+
+  <rect x="1340" y="660" width="220" height="52" fill="#FF7A1A"/>
+  <text x="1450" y="693" font-size="17" font-weight="700" fill="#111111" text-anchor="middle">Create report</text>
+</svg>

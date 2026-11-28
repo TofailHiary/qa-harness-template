@@ -1,0 +1,10 @@
+node_modules/
+out/
+# keys never go into a repository
+.keys/
+.env
+# made again for free by the tools: sound effects, the plain beds, built timelines
+public/sfx/
+public/films/
+public/music/bed-*.wav
+# NOT ignored on purpose: public/vo/ (voice takes cost money to make again) and composed or licensed music

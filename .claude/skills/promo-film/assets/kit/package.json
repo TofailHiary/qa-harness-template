@@ -1,0 +1,19 @@
+{
+  "name": "promo-film-kit",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A film project: promo films and teaser trailers from a script, real screens, a generated voice and synthesised sound.",
+  "scripts": {
+    "doctor": "node tools/doctor.js",
+    "sfx": "node tools/sfx.js",
+    "studio": "remotion studio src/index.ts"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.545",
+    "@remotion/cli": "4.0.545",
+    "@remotion/renderer": "4.0.545",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.545"
+  }
+}

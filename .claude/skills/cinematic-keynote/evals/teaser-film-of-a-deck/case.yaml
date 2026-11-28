@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: teaser-film-of-a-deck
+expected_outcome: |
+  The request is recognised as a film of an existing deck. The run copies the deck, cuts the copy's
+  script to about thirty seconds, renders it with scripts/render-film.mjs to teaser/teaser.mp4
+  (H.264, 1920x1080, with sound), measures it with scripts/check-film.mjs, looks at the stills, and
+  reports the measured values and what it could not judge. No Remotion project is set up, and
+  starter-deck is unchanged.
+context:
+  scaffold_script: place-files.sh

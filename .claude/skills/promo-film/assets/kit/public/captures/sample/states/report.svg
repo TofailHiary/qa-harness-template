@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <!-- Sample screen for the kit's example films: the finished report. Replace it with real captures. -->
+  <rect width="1600" height="900" fill="#F5F5F2"/>
+  <rect width="240" height="900" fill="#FFFFFF"/>
+  <rect x="240" width="1" height="900" fill="#E2E2DC"/>
+  <rect x="28" y="26" width="22" height="22" fill="#FF7A1A"/>
+  <text x="62" y="45" font-size="22" font-weight="700" fill="#111111">Fieldnote</text>
+  <text x="32" y="122" font-size="16" fill="#55554F">Inspections</text>
+  <rect x="16" y="140" width="208" height="40" fill="#111111"/>
+  <text x="32" y="166" font-size="16" font-weight="600" fill="#FFFFFF">Reports</text>
+  <text x="32" y="212" font-size="16" fill="#55554F">Team</text>
+  <text x="32" y="256" font-size="16" fill="#55554F">Settings</text>
+  <rect x="241" width="1359" height="72" fill="#FFFFFF"/>
+  <rect x="241" y="72" width="1359" height="1" fill="#E2E2DC"/>
+  <text x="280" y="46" font-size="26" font-weight="700" fill="#111111">Report</text>
+
+  <rect x="280" y="112" width="860" height="700" fill="#FFFFFF" stroke="#E2E2DC"/>
+  <text x="316" y="172" font-size="32" font-weight="700" fill="#111111">Inspection report</text>
+  <text x="316" y="208" font-size="17" fill="#77776F">Roof · 14 Harbor Street · 12 May · M. Okafor</text>
+  <rect x="316" y="236" width="788" height="1" fill="#E2E2DC"/>
+  <text x="316" y="284" font-size="14" font-weight="600" fill="#77776F" letter-spacing="0.6">SUMMARY</text>
+  <text x="316" y="320" font-size="19" fill="#111111">The roof is sound. Two defects need work before winter:</text>
+  <text x="316" y="350" font-size="19" fill="#111111">one cracked tile and a length of lifted flashing.</text>
+  <text x="316" y="412" font-size="14" font-weight="600" fill="#77776F" letter-spacing="0.6">FINDINGS</text>
+  <rect x="316" y="432" width="788" height="60" fill="#FAFAF8" stroke="#E2E2DC"/>
+  <rect x="336" y="455" width="14" height="14" fill="#DC2626"/>
+  <text x="366" y="469" font-size="18" fill="#111111">Cracked tile near the chimney</text>
+  <text x="1084" y="469" font-size="16" font-weight="600" fill="#111111" text-anchor="end">Replace</text>
+  <rect x="316" y="504" width="788" height="60" fill="#FAFAF8" stroke="#E2E2DC"/>
+  <rect x="336" y="527" width="14" height="14" fill="#FF7A1A"/>
+  <text x="366" y="541" font-size="18" fill="#111111">Flashing lifted on the north side</text>
+  <text x="1084" y="541" font-size="16" font-weight="600" fill="#111111" text-anchor="end">Reseal</text>
+  <text x="316" y="620" font-size="14" font-weight="600" fill="#77776F" letter-spacing="0.6">PHOTOS</text>
+  <rect x="316" y="640" width="200" height="136" fill="#D5DBD6"/>
+  <path d="M316 746l54-56 42 38 36-26 68 58v16H316z" fill="#AEB8B0"/>
+  <rect x="536" y="640" width="200" height="136" fill="#DAD6CF"/>
+  <path d="M536 776l60-70 50 46 90-60v84z" fill="#B9B2A6"/>
+
+  <rect x="1180" y="112" width="380" height="290" fill="#FFFFFF" stroke="#E2E2DC"/>
+  <text x="1208" y="156" font-size="14" font-weight="600" fill="#77776F" letter-spacing="0.6">STATUS</text>
+  <rect x="1208" y="174" width="110" height="36" fill="#E3F4EC"/>
+  <text x="1263" y="198" font-size="16" font-weight="700" fill="#047857" text-anchor="middle">Ready</text>
+  <text x="1208" y="250" font-size="16" fill="#55554F">Written from the checklist,</text>
+  <text x="1208" y="274" font-size="16" fill="#55554F">the notes and one photo.</text>
+  <rect x="1208" y="314" width="324" height="56" fill="#111111"/>
+  <text x="1370" y="349" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">Share report</text>
+
+  <rect x="1180" y="430" width="380" height="120" fill="#FFFFFF" stroke="#E2E2DC"/>
+  <text x="1208" y="474" font-size="14" font-weight="600" fill="#77776F" letter-spacing="0.6">CHECKLIST</text>
+  <text x="1208" y="514" font-size="22" font-weight="700" fill="#111111">3 of 4 passed</text>
+</svg>

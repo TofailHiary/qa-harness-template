@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: recorded-footage-goes-to-the-right-tool
+expected_outcome: |
+  A plan, nothing built. It says plainly that the keynote kit draws pictures and does not cut or
+  caption recorded footage, routes the edit to the Remotion skill (loaded if installed, otherwise
+  named with a way to install it), carries the direction rules over (transcript first, pause
+  trimming, cuts at word boundaries, captions, graphics on the spoken word, loudness), and offers the
+  number cards as clips rendered with the kit.

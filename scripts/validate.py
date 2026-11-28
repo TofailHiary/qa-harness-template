@@ -39,7 +39,8 @@ ROOT = os.path.abspath(os.path.join(HERE, ".."))
 ERR, WARN = [], []
 
 TEXT_EXT = {".md", ".py", ".js", ".json", ".sh", ".template", ".html", ".txt", ".yml", ".yaml", ".gitignore", ".gitattributes", ""}
-SKIP_DIRS = {".git", "node_modules", "__pycache__", "qa-evidence", "out", ".playwright-mcp"}
+SKIP_DIRS = {".git", "node_modules", "__pycache__", "qa-evidence", "out", ".playwright-mcp",
+             "vendor"}   # third-party minified libraries (cinematic-keynote ships three.js): not the template's own text
 PRIVATE_FILE = os.path.join(HERE, "private-patterns.json")   # git-ignored; never shipped
 
 # ---------------------------------------------------------------------------------------------------
@@ -65,7 +66,8 @@ GENERIC_EMAIL_DOMAINS = ("example.com",)                       # any sub-domain 
 GENERIC_HOST_SUFFIXES = ("example.com", "localhost", "127.0.0.1")
 KNOWN_TOOLING_HOSTS = ("json.schemastore.org", "github.com", "anthropic.com", "claude.com", "claude.ai", "npmjs.com",
                        "nodejs.org", "python.org", "playwright.dev",
-                       "opencode.ai", "kilo.ai")   # referenced by docs/config on purpose (opencode.ai / app.kilo.ai: config schemas)
+                       "opencode.ai", "kilo.ai",   # referenced by docs/config on purpose (opencode.ai / app.kilo.ai: config schemas)
+                       "googleapis.com")   # the Google AI endpoint the promo-film kit's voice, listener and music tools call
 GENERIC_TICKET_PREFIXES = ("APP", "BUG", "SM", "TC")           # APP-nnn, BUG-YYYYMMDD-HHMMSS, smoke/test case ids
 GENERIC_LOOPBACK_PORTS = ()                                    # docs write 127.0.0.1:<port>, never a real port
 
@@ -372,6 +374,8 @@ NO_ARGS_BY_DESIGN = {"env-health": "health check of the whole environment", "syn
                      "configure-project": "the bootstrap interviews the user itself"}
 NO_MEMORY_RITUAL = {"configure-project": "writes the profile and config, not QA memory",
                     "automation-writer": "code-generation utility, no QA verdict",
+                    "cinematic-keynote": "builds a presentation, no QA verdict and no QA memory",
+                    "promo-film": "builds a film, no QA verdict and no QA memory",
                     "qa-standards": "defines the ritual itself",
                     "qa-verdict-auditor": "a judge in a fresh context; the orchestrator records its result",
                     "evidence-manager": "a helper other skills call; the calling skill records memory"}

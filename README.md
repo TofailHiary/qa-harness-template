@@ -3,7 +3,7 @@
 A QA harness you drop into **any** project, for AI coding agents that read skills and instruction files
 (Claude Code natively; Codex, OpenCode, Cline, Kilo Code and similar through `AGENTS.md` — see
 [Runtime support](#runtime-support)). It brings a complete cross-layer QA toolkit —
-**39 skills + 6 sub-agents** covering prompt research, test-case generation, DB validation, API testing,
+**41 skills + 6 sub-agents** covering prompt research, test-case generation, DB validation, API testing,
 browser/E2E, visual + accessibility checks, security review, performance, regression, production
 anomaly scanning, latent-defect sweeps, bug verification, independent verdict audits, GO/NO-GO reporting,
 pair-testing and narrated demo videos — plus a bootstrap that **fits itself to your project** and turns
@@ -43,7 +43,7 @@ videos, `automation-writer`), and the communication skills (`explainer`, `releas
 
 ## Runtime support
 
-The QA method, the 39 skills, the rules and the project profile are plain Markdown and runtime-neutral
+The QA method, the 41 skills, the rules and the project profile are plain Markdown and runtime-neutral
 (the skills use the open `SKILL.md` frontmatter). The *enforcement* layer is runtime-specific. What each
 runtime gets today:
 
@@ -130,7 +130,7 @@ a password into `PROJECT-PROFILE.md` (name the env var instead).
   PROJECT-PROFILE.md            the one file you fill in (§1–§18)
   PROJECT-PROFILE.example.md    worked example
   settings.json                 permissions + hook wiring
-  skills/                       39 skills incl. configure-project (bootstrap) and demo-creator
+  skills/                       41 skills incl. configure-project (bootstrap) and demo-creator
   agents/                       6 sub-agents incl. qa-verdict-auditor
   hooks/                        portable read-only enforcement + completion gate + memory rotation;
                                 run-hook.sh launches every Python hook and fails closed

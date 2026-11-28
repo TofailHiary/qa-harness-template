@@ -1,0 +1,27 @@
+{
+  "name": "Fieldnote",
+  "url": "fieldnote.example.com",
+  "colors": {
+    "ink": "#111111",
+    "paper": "#F3F3F1",
+    "accent": "#FF7A1A",
+    "onAccent": "#111111",
+    "bad": "#DC2626",
+    "good": "#047857"
+  },
+  "fonts": {
+    "display": { "family": "Archivo", "weight": 800, "stretch": "125%", "em": 0.72 },
+    "text": { "family": "Archivo" },
+    "mono": { "family": "JetBrains Mono" },
+    "files": [
+      { "family": "Archivo", "file": "fonts/archivo-latin.woff2", "weight": "100 900", "stretch": "62% 125%" },
+      { "family": "JetBrains Mono", "file": "fonts/jetbrains-mono-latin.woff2", "weight": "400 600", "stretch": "" }
+    ]
+  },
+  "logo": { "file": "", "fileOnDark": "", "aspect": 4 },
+  "voice": {
+    "explainer": { "google": "Kore", "edge": "en-US-JennyNeural" },
+    "trailer": { "google": "Charon", "edge": "en-US-ChristopherNeural" },
+    "say": { "Fieldnote": "Field note" }
+  }
+}

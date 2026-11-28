@@ -1,0 +1,328 @@
+<title>Starter Keynote</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="A starter keynote: nine scenes in one continuous 3D camera move, with a synthesized score.">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="core.css">
+<link rel="stylesheet" href="cards.css">
+<link rel="stylesheet" href="deck.css">
+
+<!-- The talk's script, in motion.md format (https://motion.md): a global header, then one pair of blocks
+     per build step: settings, then a Markdown body. layout names the scene (the id in js/scenes.js and
+     the data-scene of a slide below), duration is the autoplay time in seconds, voiceover is the
+     speaker's note, transition is how the scene ARRIVES (first block of a scene only), and each "# " line
+     is a headline: headlines fill the slide's [data-h] elements in order (==text== is the one highlighted
+     phrase). Consecutive blocks with the same layout are the build steps of one scene.
+     The engine reads this at start. Edit the talk here; see references/script-format.md. -->
+<script type="text/markdown" id="talk">
+---
+title: "One Idea Per Scene"
+output: one-idea-per-scene.mp4
+fps: 60
+resolution:
+  width: 1920
+  height: 1080
+transition: zoom-in
+---
+layout: title
+title: Title
+transition: cut
+duration: 6
+voiceover: Let the words build before you speak. Say the title once, slowly.
+narration: Every good talk says one thing. So does every scene in it.
+---
+# One idea per scene.
+
+---
+layout: title
+duration: 4
+voiceover: One accent colour, and one thing it points at. Here it is the cube. The next scene is inside it.
+narration: One colour marks what matters. Follow it.
+---
+
+---
+layout: stairs
+title: A number as a staircase
+transition: zoom-in
+duration: 9
+voiceover: The marker climbs one step per bar. Wait for it to reach the top before you say the number.
+narration: A number is easier to feel when you can climb it, one step at a time.
+---
+# A number is a staircase you can climb.
+
+---
+layout: stairs
+duration: 7
+voiceover: Now the forecast. The camera pulls back, the lens narrows, and the wall flattens into a chart.
+narration: Then show where it is going. Now the same steps read as a forecast.
+---
+
+---
+layout: share
+title: A share as one hundred blocks
+transition: zoom-in
+duration: 6
+voiceover: Start with the smallest value. Let the blocks rise before you name it.
+narration: A share becomes one hundred blocks. A quarter of them stand up.
+---
+# A share is ==one hundred blocks==.
+
+---
+layout: share
+duration: 5
+voiceover: One press, one new value. The number counts up beside the blocks.
+narration: Press once, and it is sixty.
+---
+
+---
+layout: share
+duration: 6
+voiceover: The last value is the one they should remember. Pause on it.
+narration: Press again, and it is eighty-five. The picture did the arithmetic.
+---
+
+---
+layout: sea
+title: Scale as weather
+transition: zoom-in
+duration: 10
+voiceover: Say nothing for the first seconds. The wave is the argument.
+narration: When something grows faster than people can follow, stop counting. Make it weather.
+---
+# Scale is easier to feel as weather.
+
+---
+layout: canyon
+title: Between two walls
+transition: flash
+duration: 8
+voiceover: Name the two walls, then the space between them. That space is your subject.
+narration: Put the problem between two walls. What grows, and what keeps up.
+---
+# Put the problem between two walls.
+
+---
+layout: canyon
+duration: 10
+voiceover: Then go inside. The camera flies the length of it while you make the point.
+narration: Then fly through the gap between them.
+---
+# Then fly through it.
+
+---
+layout: screens
+title: The real thing
+transition: zoom-out
+duration: 12
+voiceover: After the idea, the evidence. Real pictures, one at a time, each with one plain sentence.
+narration: After the idea, show the real thing. One picture at a time.
+---
+# After the idea, show the real thing.
+
+---
+layout: cards
+title: Facts on cards
+transition: zoom-in
+duration: 8
+voiceover: Three kinds of card: a number, a short list, a comparison. Read only the one you are talking about.
+narration: Then the facts. One card, one fact. A number, a short list, a comparison.
+---
+# Facts stand on cards, one fact each.
+
+---
+layout: cards
+duration: 5
+voiceover: One card takes the accent: the one the room should remember. The next scene is inside it.
+narration: Only one card takes the colour. The one people should remember.
+---
+
+---
+layout: city
+title: Above everything
+transition: zoom-in
+duration: 7
+voiceover: Fast and low first. Let the street carry the energy.
+narration: Speed is easy to show.
+---
+# Speed is easy to show.
+
+---
+layout: city
+duration: 8
+voiceover: Then rise. The last picture should be the widest one in the talk.
+narration: So end above everything you built.
+---
+# End above ==everything== you built.
+
+---
+layout: close
+title: Close
+transition: zoom-out
+duration: 5
+voiceover: Come back to the words you started with.
+narration: Come back to the words you started with.
+---
+
+---
+layout: close
+duration: 9
+voiceover: The words become a frame, and the frame holds the one thing you want the room to do.
+narration: And let them frame the one thing you want people to do.
+---
+# Now tell ==yours==.
+
+---
+</script>
+
+<div id="bg"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="ink" aria-hidden="true"></canvas>
+<div id="surface" aria-hidden="true"></div>
+
+<!-- One section per scene. Words that are statements come from the script ([data-h]); small fixed text
+     lives here. data-b="N" appears at build step N; data-x="N" leaves at step N. Sizes are stage units.
+     In a film the subtitles keep clear of a slide's words by themselves; data-subs="bottom | high | top" on a
+     section settles their place by hand (the canyon has labels pinned in the 3D world low in the frame). -->
+<main id="stage">
+
+  <section class="slide" data-scene="title" aria-label="Title">
+    <div class="center"><h1 class="mega sw ti-h" data-h></h1></div>
+    <p class="ti-k" data-b="1">A starter deck. Every word in it is a placeholder.</p>
+  </section>
+
+  <section class="slide" data-scene="stairs" aria-label="A number as a staircase">
+    <div class="tl"><h2 class="h1 sw" data-h></h2></div>
+    <div class="facts"><p class="fact" data-b="1">Then show where it goes next: <b>the forecast</b> rises beside what you have measured.</p></div>
+    <div aria-hidden="true">
+      <span class="tag" data-m="0">Start</span><span class="tag strong" data-m="16">Now</span><span class="tag" data-m="23" data-b="1">Next year</span>
+    </div>
+    <p class="src">Sample numbers. In a real deck, name the source of every number on the slide that shows it.</p>
+  </section>
+
+  <section class="slide" data-scene="share" aria-label="A share as one hundred blocks">
+    <div class="split">
+      <div class="split-text">
+        <h2 class="h1 sw" data-h></h2>
+        <div class="bignum"><b class="sh-n">25%</b><span class="sh-d">Year one</span></div>
+        <p class="lead" data-b="2">Three presses, one number. The blocks do the arithmetic.</p>
+      </div>
+      <div class="split-fig sh-fig" aria-hidden="true"><p class="legend">Each block is one percent. Tall and white: the share you are talking about.</p></div>
+    </div>
+  </section>
+
+  <section class="slide" data-scene="sea" aria-label="Scale as weather">
+    <div class="low"><h2 class="big sw" data-h></h2></div>
+  </section>
+
+  <section class="slide" data-scene="canyon" aria-label="Between two walls" data-subs="high">
+    <div class="tl" data-x="1"><h2 class="h1 sw" data-h></h2></div>
+    <div aria-hidden="true" data-x="1">
+      <span class="tag cn1">What grows</span><span class="tag cn2">What keeps up</span><span class="tag strong cn3">The gap</span>
+    </div>
+    <h2 class="big sw cn-end" data-b="1" data-h></h2>
+  </section>
+
+  <section class="slide" data-scene="screens" aria-label="The real thing">
+    <div class="tl"><h2 class="h1 sw" data-h></h2></div>
+    <div class="sc-wrap"><div class="sc-slot" aria-hidden="true"></div><p class="sc-cap"></p></div>
+  </section>
+
+  <section class="slide" data-scene="cards" aria-label="Facts on cards">
+    <div class="tl"><h2 class="h1 sw" data-h></h2></div>
+    <div class="cards p3d">
+      <article class="card d3" style="--d: 260ms">
+        <p class="k">A number</p>
+        <p class="n cd-n">64%</p>
+        <p>One number, its unit, and one line that says what it counts.</p>
+        <p class="s">Source and date go here</p>
+      </article>
+      <article class="card dark d3" style="--d: 400ms">
+        <p class="k">A short list</p>
+        <ol class="rows seq" style="--d: 3.6s; --gap: 450ms">
+          <li>Three rows read at a glance</li>
+          <li>Five is the most a card holds</li>
+          <li>A row can end in a value <b>12</b></li>
+        </ol>
+      </article>
+      <article class="card d3 cd-hot" style="--d: 540ms">
+        <p class="k">A comparison</p>
+        <p class="n">+53</p>
+        <div class="meter" style="--v: 38; --d: 5.4s"><span>Before</span><b>38</b><i></i></div>
+        <div class="meter hot" style="--v: 91; --d: 5.9s"><span>After</span><b>91</b><i></i></div>
+        <p class="s">Same unit, same scale</p>
+      </article>
+    </div>
+    <p class="src">Sample numbers. One accent card per view: the one the audience should remember.</p>
+  </section>
+
+  <section class="slide" data-scene="city" aria-label="Above everything">
+    <div class="ct"><h2 class="mega sw ct1" data-x="1" data-h></h2><h2 class="mega sw ct2" data-b="1" data-h></h2></div>
+  </section>
+
+  <section class="slide" data-scene="close" aria-label="Close">
+    <div class="cl"><h2 class="big sw" data-b="1" data-h></h2><p class="lead" data-b="1">Put the one thing you want the room to do here.</p></div>
+  </section>
+
+</main>
+
+<canvas id="top" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="lbx lbx-t" aria-hidden="true"></div>
+<div class="lbx lbx-b" aria-hidden="true"></div>
+
+<!-- presenter chrome: the engine wires these ids, keep them -->
+<div id="hud">
+  <div id="hud-bar"><i></i></div>
+  <div id="hud-row">
+    <button id="b-prev" type="button" aria-label="Previous">&larr;</button>
+    <button id="b-next" type="button" aria-label="Next">&rarr;</button>
+    <span id="hud-n" class="mono">01 / 09</span>
+    <span id="hud-auto" class="mono" hidden>Autoplay</span>
+    <span id="hud-mute" class="mono" hidden>Muted</span>
+    <span class="hud-sp"></span>
+    <button id="b-auto" type="button" class="mono" title="Autoplay (A)">A</button>
+    <button id="b-mute" type="button" class="mono" title="Sound (M)">M</button>
+    <button id="b-notes" type="button" class="mono" title="Notes (N)">N</button>
+    <button id="b-grid" type="button" class="mono" title="All slides (O)">O</button>
+    <button id="b-fs" type="button" class="mono" title="Full screen (F)">F</button>
+  </div>
+</div>
+
+<aside id="notes" hidden>
+  <div class="nt-head"><b id="nt-title"></b><span id="nt-step" class="mono"></span><button id="nt-close" type="button" aria-label="Close notes">&times;</button></div>
+  <p id="nt-text"></p>
+  <p id="nt-next" class="mono"></p>
+</aside>
+
+<div id="overview" hidden>
+  <div class="ov-in">
+    <div class="ov-head"><b>All slides</b><button id="ov-close" type="button" aria-label="Close">&times;</button></div>
+    <ol id="ov-list"></ol>
+  </div>
+</div>
+
+<div id="black" hidden></div>
+
+<!-- the start screen: sound needs one click, so the deck always opens here. Put the brand's own mark in place of .st-mark -->
+<div id="start">
+  <div class="st-in">
+    <i class="st-mark" aria-hidden="true"></i>
+    <p class="st-t">One idea per scene.</p>
+    <p class="st-s">A starter keynote: nine scenes in one camera move. The sound is part of it.</p>
+    <div class="st-b">
+      <button id="go" type="button" class="btn-y">Present</button>
+      <button id="film" type="button" class="btn-o">Play it for me</button>
+    </div>
+    <p class="st-k mono">&rarr; or Space: next &nbsp; &larr;: back &nbsp; F: full screen &nbsp; A: autoplay<br>N: notes &nbsp; O: all slides &nbsp; M: mute &nbsp; B: black</p>
+  </div>
+</div>
+
+<div id="sr" class="sr" aria-live="polite"></div>
+
+<script src="js/vendor/three.min.js"></script>
+<script src="js/vendor/three-post.r128.js"></script><!-- only needed for the glow (W.opts.glow); the deck runs without it -->
+<script src="js/engine.js"></script>
+<script src="js/world.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/helpers.js"></script>
+<script src="js/scenes.js"></script>
+<script>window.QX && window.QX.boot && window.QX.boot();</script>

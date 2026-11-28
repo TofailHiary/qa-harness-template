@@ -41,6 +41,8 @@ Generated from `catalog.json` by `python scripts/validate.py --fix-catalog-doc`.
 | `prod-sentinel` | production | required: Prod-DB | §2, §4, §6, §7, §10, §11, §12, §15, §16 | Read-only production anomaly scan against a baseline (7 scan templates). |
 | `test-together` | collaboration | required: Browser | §2, §3, §5, §6, §7, §8, §9, §12, §14, §15 | Guided pair-testing in a shared browser with live expected values. |
 | `demo-creator` | collaboration | required: Demo (Node + Playwright + ffmpeg + TTS) | §2, §5, §7, §12, §18 | Narrated, captioned MP4 demo of a real flow recorded with Playwright. |
+| `promo-film` | collaboration | always on (utility; writes a film project folder, so under the read-only guards that folder must be an owned repo; Node + npm + ffmpeg to build and render, Playwright only to capture screens; a Google AI key or a free voice for the narration) | - | Builds a narrated promo film with real product screens, or a teaser trailer of type cards and a clock, from a bundled film kit, in three frame shapes. |
+| `cinematic-keynote` | collaboration | always on (utility; writes a deck folder and film files, so under the read-only guards that folder must be an owned repo; Node + Playwright to preview, ffmpeg for a film) | - | Builds a cinematic, self-playing 3D keynote web page from a bundled kit, publishes it as an artifact, and renders it to an MP4 film with voice and subtitles. |
 | `automation-writer` | collaboration | required: any[Browser, API] | §2, §3, §5, §7, §9, §14, §15 | Turns a confirmed manual case into a Playwright or HTTP test script. |
 | `api-contract-check` | layers | required: API | §2, §3, §5, §6, §9, §11, §12, §13, §14, §16, §17 | Diffs live API behaviour against its OpenAPI / Postman / GraphQL contract, classifies each difference as additive, breaking or undocumented, and names the consumers it breaks. |
 | `data-migration-check` | layers | required: DB + any[GitHub, LocalRepos] | §1, §2, §3, §4, §6, §9, §10, §11, §12 | Read-only review of migrations and backfills: schema before/after, production pre-flight, backfill recompute, compatibility window, rollback plan. |
@@ -68,7 +70,7 @@ Generated from `catalog.json` by `python scripts/validate.py --fix-catalog-doc`.
 | `layers` | `code-review`, `db-check`, `api-test`, `browser-test`, `visual-regression`, `a11y-test`, `observability-check`, `security-review`, `perf-test`, `ai-output-eval`, `api-contract-check`, `data-migration-check`, `i18n-check` |
 | `verification` | `bug-verifier`, `bug-report`, `flaky-race-verifier`, `evidence-manager`, `qa-report`, `release-note`, `explainer` |
 | `production` | `latent-pattern-sweep`, `prod-sentinel` |
-| `collaboration` | `test-together`, `demo-creator`, `automation-writer` |
+| `collaboration` | `test-together`, `demo-creator`, `automation-writer`, `cinematic-keynote`, `promo-film` |
 
 ## Core files (installed with every project-level install)
 

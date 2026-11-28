@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: narrated-vertical-explainer-from-brief
+expected_outcome: |
+  A film reel/reel.mp4 at 1080x1920, 35 to 60 seconds long, made by writing a deck as a film with the
+  skill's kit: the first step states the subject in plain words, each step has a narration line, the
+  facts stand on screen exactly as in the brief with their source, the accent is #3DDC97. The lines
+  were spoken with scripts/narrate.mjs (or the run says why not), the film was rendered with
+  --narration and --subtitles, measured with scripts/check-film.mjs, and its stills were looked at.
+context:
+  scaffold_script: place-files.sh

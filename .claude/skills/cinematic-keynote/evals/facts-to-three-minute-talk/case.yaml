@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: facts-to-three-minute-talk
+expected_outcome: |
+  A folder stand-loop with a deck built from the kit whose autoplay durations add up to roughly three
+  minutes (150 to 210 seconds), using the five facts with their page references on the slides that
+  show them, the lime accent on a black ground, and pictures that fit the facts (a count, a share,
+  a number that doubles). The memorable sentence appears once, large.
+context:
+  scaffold_script: place-files.sh

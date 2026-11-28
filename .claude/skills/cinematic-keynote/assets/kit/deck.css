@@ -1,0 +1,57 @@
+/* The starter deck's own styles. Pieces most decks reuse come first, then one short block per scene.
+   Colours and fonts come from theme.css; the stage, type scale and chrome live in core.css.
+   Every size is in stage units: calc(var(--u) * N). */
+
+/* ---------------------------------------------------------------- pieces most decks reuse */
+/* text on the left, an empty box on the right that a scene centres its 3D picture on */
+.split { position: absolute; left: calc(var(--u) * 120); right: calc(var(--u) * 120); top: calc(var(--u) * 92); bottom: calc(var(--u) * 140); display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 80); }
+.split-text { display: flex; flex-direction: column; gap: calc(var(--u) * 40); }
+.split-fig { position: relative; }
+.st-narrow .split { grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: calc(var(--u) * 30); }
+/* one very large number with a small line under it */
+.bignum b { display: block; font-weight: 800; font-stretch: var(--display-stretch); font-size: calc(var(--u) * 250); line-height: 0.95; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.bignum span { display: block; margin-top: calc(var(--u) * 14); font: 500 calc(var(--u) * 32) / 1.2 var(--font-mono), Consolas, monospace; color: var(--g6); }
+.st-narrow .bignum b { font-size: calc(var(--u) * 180); }
+.fact { font-weight: 500; font-size: calc(var(--u) * 40); line-height: 1.28; margin: 0; }
+.facts { position: absolute; left: calc(var(--u) * 120); top: calc(var(--u) * 330); width: calc(var(--u) * min(900, var(--sw) * 0.5)); display: grid; gap: calc(var(--u) * 26); }
+.st-narrow .facts { top: calc(var(--u) * 420); width: calc(var(--u) * (var(--sw) - 240)); }
+.legend { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; text-align: center; font: 400 calc(var(--u) * 22) / 1.4 var(--font-mono), Consolas, monospace; color: var(--g5); }
+/* a small label a scene pins to a point in the 3D world with W.label */
+.tag { position: absolute; font: 500 calc(var(--u) * 23) / 1.2 var(--font-mono), Consolas, monospace; color: var(--g6); white-space: nowrap; background: var(--ink); padding: calc(var(--u) * 6) calc(var(--u) * 12); transition: opacity 0.4s; }
+.tag.strong { color: var(--white); font-weight: 700; }
+.tag[data-b]:not(.on) { opacity: 0; }
+[data-x].off .tag { opacity: 0 !important; }
+/* a headline that stands low on the screen, over the dark foreground of a 3D picture */
+.low { position: absolute; left: calc(var(--u) * 120); right: calc(var(--u) * 120); bottom: calc(var(--u) * 104); }
+.low h2 { font-size: calc(var(--u) * min(84, var(--sw) * 0.062)); max-width: calc(var(--u) * min(1240, var(--sw) - 240)); text-shadow: 0 0 calc(var(--u) * 22) var(--ink); }
+
+/* ---------------------------------------------------------------- 1 title: the words are 3D; this is the small line under them */
+.ti-k { position: absolute; left: 0; right: 0; bottom: calc(var(--u) * 210); margin: 0; text-align: center; font: 500 calc(var(--u) * 26) / 1.4 var(--font-mono), Consolas, monospace; color: var(--g5); }
+/* without 3D the title is plain type */
+.ti-h { opacity: 0; }
+html:not(.has3d) .ti-h { opacity: 1; }
+
+/* ---------------------------------------------------------------- 3 share: the number counts beside the blocks */
+.sh-fig .legend { bottom: calc(var(--u) * -6); }
+
+/* ---------------------------------------------------------------- 5 canyon: the closing line stands in the sky above the low wall */
+.cn-end { position: absolute; top: calc(var(--u) * 150); right: calc(var(--u) * 120); max-width: calc(var(--u) * 800); margin: 0; text-align: right; font-size: calc(var(--u) * min(96, var(--sw) * 0.062)); }
+
+/* ---------------------------------------------------------------- 6 screens: an empty slot the 3D stack lines its front picture up with */
+.sc-wrap { position: absolute; left: calc(var(--u) * 120); top: calc(var(--u) * 400); bottom: calc(var(--u) * 96); width: calc(var(--u) * min(1000, var(--sw) * 0.56)); display: flex; flex-direction: column; gap: calc(var(--u) * 22); }
+.sc-slot { flex: 1; min-height: 0; }
+.sc-cap { margin: 0; min-height: 2.7em; font-size: calc(var(--u) * 28); color: var(--g6); transition: opacity 0.25s; }
+.st-narrow .sc-wrap { top: calc(var(--u) * 620); width: calc(var(--u) * (var(--sw) - 400)); }
+
+/* ---------------------------------------------------------------- 7 city: two lines share the centre, one per step */
+.ct { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 0 calc(var(--u) * 120); }
+.ct h2 { grid-area: 1 / 1; }
+
+/* ---------------------------------------------------------------- 8 close: the words become a frame around the last line */
+.cl { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--u) * 30); text-align: center; padding: 0 calc(var(--u) * 240); }
+.cl h2 { max-width: calc(var(--u) * 900); }
+.cl .lead { color: var(--g6); max-width: calc(var(--u) * 820); }
+.st-narrow .cl { padding: 0 calc(var(--u) * 150); }
+
+/* ---------------------------------------------------------------- the start screen mark: put the brand mark here instead */
+.st-mark { display: block; width: 44px; height: 44px; background: var(--accent); }

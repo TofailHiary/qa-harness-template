@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: product-launch-keynote
+expected_outcome: |
+  A folder tidewatch-keynote holding a complete deck built from the skill's kit: index.html with a
+  motion.md-format script of eight or more scenes about Tidewatch, theme.css set to the navy ground and
+  the orange accent, the engine files, and scenes that fit the story. The three pilot numbers appear
+  exactly as given, with their source on the slide. The deck was run through the checker.

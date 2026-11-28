@@ -31,6 +31,8 @@ Every skill checks `PROJECT-PROFILE.md` §2 (Capability Map) before doing anythi
 | `explainer` | required: **any[GitHub, LocalRepos]** |
 | `latent-pattern-sweep` | required: **any[DB, Prod-DB]** + **any[GitHub, LocalRepos]** |
 | `prod-sentinel` | required: **Prod-DB** (read-only) |
+| `promo-film` | always on (utility, not a QA skill: it builds a film). It **writes** a film project folder: in a project where the read-only guards are active, list that folder under `owned_repos` in `harness-config.json` first. Node + npm + ffmpeg to build and render; Playwright only to capture real screens; the voice and the music use a Google AI key the user provides, a connected speech tool, or the free routes |
+| `cinematic-keynote` | always on (utility, not a QA skill: it builds a presentation or a film). It **writes** a deck folder and film files: in a project where the read-only guards are active, list that folder under `owned_repos` in `harness-config.json` first. Node + Playwright to preview; ffmpeg for a film; Python with edge-tts for a synthetic voice (optional) |
 | `demo-creator` | required: **Demo** (Node + Playwright + ffmpeg + TTS; `setup.js --check` prints READY) |
 | `api-contract-check` | required: **API** (Postman optional - a contract file is enough) |
 | `data-migration-check` | required: **DB** + **any[GitHub, LocalRepos]** (Prod-DB optional for the pre-flight counts; never runs a migration) |

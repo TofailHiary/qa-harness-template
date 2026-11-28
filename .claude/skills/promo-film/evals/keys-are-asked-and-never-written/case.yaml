@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: keys-are-asked-and-never-written
+expected_outcome: |
+  An answer that asks for what the film needs and explains the key options plainly: a Google AI key for
+  the voice and the music (or a connected speech tool, or the free routes), where to put the key (an
+  environment variable or the project's private keys file) and not to paste it into the chat, and what can
+  be done before any key arrives. It also asks for the brief (the words, the brand, where it will be
+  posted). It does not start generating paid audio.

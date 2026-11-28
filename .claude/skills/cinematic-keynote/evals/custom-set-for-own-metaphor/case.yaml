@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: custom-set-for-own-metaphor
+expected_outcome: |
+  A folder queue-talk with a deck built from the kit that contains a new 3D set written for the queue
+  idea (registered with W.define and built on W.BoxSet), driven by build steps so the line shrinks
+  when the second team arrives, alongside a few of the kit's own scenes. The two wait times and the
+  ticket count appear exactly, with the source.

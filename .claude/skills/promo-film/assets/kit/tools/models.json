@@ -1,0 +1,6 @@
+{
+  "_note": "Model names of the Google AI API that the kit asks for. They change over time: when one is refused as unknown, run `node tools/doctor.js --models` to see what your key can use, and edit this file. A list is tried in order.",
+  "tts": ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts"],
+  "listen": ["gemini-3.5-flash", "gemini-2.5-flash"],
+  "music": ["lyria-3.5"]
+}

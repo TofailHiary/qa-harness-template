@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: teaser-trailer-from-three-lines
+expected_outcome: |
+  A folder tidewatch-teaser that is a copy of the skill's kit with the brand set in brand.json (navy ink,
+  off-white paper, orange accent, the name Tidewatch), a film script in films/ written in the trailer
+  language (trailer scenes, a clock, a title scene) that keeps the user's lines, the timeline built for the
+  wide and the tall frame, and still frames that were looked at. No paid service was used, and the answer
+  says which free route the voice and the music took.

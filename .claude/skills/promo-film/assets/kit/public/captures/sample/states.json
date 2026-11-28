@@ -1,0 +1,33 @@
+{
+ "_notes": { "what": "Three sample screens of a made-up product, drawn as SVG so the example films work without a browser. Real films use captures of the real product (tools/capture.js): PNG files with the same fields." },
+ "list": {
+  "file": "states/list.svg",
+  "url": "fieldnote.example.com/inspections",
+  "boxes": {
+   "table": { "x": 280, "y": 112, "w": 1280, "h": 420 },
+   "row": { "x": 280, "y": 161, "w": 1280, "h": 71 },
+   "status": { "x": 1300, "y": 181, "w": 150, "h": 32 },
+   "newButton": { "x": 1380, "y": 18, "w": 180, "h": 38 }
+  }
+ },
+ "form": {
+  "file": "states/form.svg",
+  "url": "fieldnote.example.com/inspections/roof-14-harbor-street",
+  "boxes": {
+   "checklist": { "x": 280, "y": 112, "w": 620, "h": 420 },
+   "photo": { "x": 968, "y": 176, "w": 260, "h": 186 },
+   "notes": { "x": 940, "y": 420, "w": 620, "h": 212 },
+   "create": { "x": 1340, "y": 660, "w": 220, "h": 52 }
+  }
+ },
+ "report": {
+  "file": "states/report.svg",
+  "url": "fieldnote.example.com/reports/roof-14-harbor-street",
+  "boxes": {
+   "report": { "x": 280, "y": 112, "w": 860, "h": 700 },
+   "findings": { "x": 316, "y": 392, "w": 788, "h": 180 },
+   "badge": { "x": 1208, "y": 174, "w": 110, "h": 36 },
+   "share": { "x": 1208, "y": 314, "w": 324, "h": 56 }
+  }
+ }
+}

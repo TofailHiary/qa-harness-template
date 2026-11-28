@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <!-- Sample screen for the kit's example films: the inspections list of a made-up product. Replace it with real captures. -->
+  <rect width="1600" height="900" fill="#F5F5F2"/>
+  <rect width="240" height="900" fill="#FFFFFF"/>
+  <rect x="240" width="1" height="900" fill="#E2E2DC"/>
+  <rect x="28" y="26" width="22" height="22" fill="#FF7A1A"/>
+  <text x="62" y="45" font-size="22" font-weight="700" fill="#111111">Fieldnote</text>
+  <rect x="16" y="96" width="208" height="40" fill="#111111"/>
+  <text x="32" y="122" font-size="16" font-weight="600" fill="#FFFFFF">Inspections</text>
+  <text x="32" y="168" font-size="16" fill="#55554F">Reports</text>
+  <text x="32" y="212" font-size="16" fill="#55554F">Team</text>
+  <text x="32" y="256" font-size="16" fill="#55554F">Settings</text>
+  <rect x="241" width="1359" height="72" fill="#FFFFFF"/>
+  <rect x="241" y="72" width="1359" height="1" fill="#E2E2DC"/>
+  <text x="280" y="46" font-size="26" font-weight="700" fill="#111111">Inspections</text>
+  <rect x="1380" y="18" width="180" height="38" fill="#111111"/>
+  <text x="1470" y="43" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">New inspection</text>
+  <rect x="280" y="112" width="1280" height="420" fill="#FFFFFF" stroke="#E2E2DC"/>
+  <g font-size="13" font-weight="600" fill="#77776F" letter-spacing="0.6">
+    <text x="308" y="142">SITE</text><text x="760" y="142">INSPECTOR</text><text x="1040" y="142">DATE</text><text x="1300" y="142">STATUS</text>
+  </g>
+  <rect x="280" y="160" width="1280" height="1" fill="#E2E2DC"/>
+  <g font-size="17" fill="#111111">
+    <text x="308" y="203" font-weight="600">Roof · 14 Harbor Street</text><text x="760" y="203">M. Okafor</text><text x="1040" y="203">12 May</text>
+    <text x="308" y="275" font-weight="600">Boiler room · Pier 3</text><text x="760" y="275">L. Hansen</text><text x="1040" y="275">12 May</text>
+    <text x="308" y="347" font-weight="600">Fire exits · Depot B</text><text x="760" y="347">M. Okafor</text><text x="1040" y="347">11 May</text>
+    <text x="308" y="419" font-weight="600">Cold store · Unit 7</text><text x="760" y="419">S. Ito</text><text x="1040" y="419">10 May</text>
+    <text x="308" y="491" font-weight="600">Loading dock · Gate 2</text><text x="760" y="491">L. Hansen</text><text x="1040" y="491">9 May</text>
+  </g>
+  <g fill="#E2E2DC"><rect x="280" y="232" width="1280" height="1"/><rect x="280" y="304" width="1280" height="1"/><rect x="280" y="376" width="1280" height="1"/><rect x="280" y="448" width="1280" height="1"/></g>
+  <g font-size="14" font-weight="600" text-anchor="middle">
+    <rect x="1300" y="181" width="150" height="32" fill="#E3F4EC"/><text x="1375" y="202" fill="#047857">Report ready</text>
+    <rect x="1300" y="253" width="150" height="32" fill="#FFE9D6"/><text x="1375" y="274" fill="#9A4300">In progress</text>
+    <rect x="1300" y="325" width="150" height="32" fill="#E3F4EC"/><text x="1375" y="346" fill="#047857">Report ready</text>
+    <rect x="1300" y="397" width="150" height="32" fill="#E3F4EC"/><text x="1375" y="418" fill="#047857">Report ready</text>
+    <rect x="1300" y="469" width="150" height="32" fill="#EEEEE9"/><text x="1375" y="490" fill="#55554F">Draft</text>
+  </g>
+  <text x="280" y="572" font-size="15" fill="#77776F">5 inspections this week · 3 reports ready</text>
+</svg>

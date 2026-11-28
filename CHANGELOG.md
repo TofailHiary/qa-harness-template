@@ -2,6 +2,31 @@
 
 All notable changes to the QA harness template. Dates are ISO (YYYY-MM-DD).
 
+## Unreleased
+
+- New utility skill **`promo-film`** (collaboration group): builds a narrated promo film that shows the real
+  product (captured screens, a camera, a cursor, labels, counted numbers) or a teaser trailer (type cards on a
+  clock, one glimpse, silence, the title) from a bundled film kit: a Remotion engine with both scene sets,
+  synthesised sound design, tools for the voice (a Google AI key the user provides, a free voice, or silent
+  stand-ins, each take checked), music, screen capture, stills, render and a three-frame delivery master. It asks
+  the user which keys they have and never prints or stores one. Not a QA skill: no capability gate, no QA
+  memory. It writes a film project folder, so where the read-only guards are active that folder has to be listed
+  under `owned_repos` in `harness-config.json`. The validator now knows `googleapis.com` as a tooling host (the
+  kit calls the Google AI endpoint by name).
+
+- New utility skill **`cinematic-keynote`** (collaboration group): builds a cinematic, self-playing 3D keynote
+  web page from a bundled kit (engine, lit 3D world with a glow pass, synthesized score, information cards,
+  starter deck, a headless checker) and publishes it as an artifact. From its version 1.1 it also renders
+  the deck to an MP4 film, frame by frame on a virtual clock, with the score, a spoken narration, subtitles
+  and a measured loudness, and checks the film (loudness, black and frozen stretches, stills to look at).
+  It works with optional outside skills that are not shipped here: the official Remotion agent skills
+  (recorded footage) and a three.js skill pack (new 3D pictures). Not a QA skill: no capability gate, no QA
+  memory. It writes a deck folder and film files, so where the read-only guards are active that folder has
+  to be listed under `owned_repos` in `harness-config.json`; a user-level install
+  (`install.py --user --skill cinematic-keynote`) has no guards. A film needs ffmpeg; a synthetic voice needs Python
+  with edge-tts, which sends the narration text to an online speech service. The validator no longer scans
+  `vendor` folders (third-party minified libraries: the skill ships three.js).
+
 ## 2.2.0 — 2026-11-20
 
 Ports the verdict-accuracy fixes that a private source setup made after 2.1 (generalized per

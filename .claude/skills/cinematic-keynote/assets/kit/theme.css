@@ -1,0 +1,40 @@
+/* The brand in one place. Change these values and the whole deck follows: the page, the 2D effects and
+   the 3D world all read them (the scripts read the values once at start, so they are plain values, not
+   calc() or other variables). Keep the idea of the palette: one ground, one grey ramp, one accent.
+
+   --ink          the ground everything stands on (dark)
+   --white        type, and the lightest solid in the 3D world
+   --accent       the one colour of the deck. It is a fill: text on it uses --on-accent
+   --on-accent    ink on a light accent (yellow, lime), white on a dark one (blue, red)
+   --g1 .. --g6   grey ramp from dark to light; tint it slightly towards the accent's temperature
+   --bad / --good status colours, used sparingly (a bug, a pass)
+   --floor        the lit floor of the 3D world; --floor-line its ruling */
+@font-face { font-family: 'Archivo'; src: url('fonts/archivo-latin.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: block; }
+@font-face { font-family: 'JetBrains Mono'; src: url('fonts/jetbrains-mono-latin.woff2') format('woff2'); font-weight: 100 800; font-display: block; }
+
+:root {
+  color-scheme: dark;
+  --ink: #111111;
+  --white: #FFFFFF;
+  --paper: #F3F3F1;
+  --paper-2: #E7E7E2;
+  --accent: #FFE94A;
+  --accent-press: #F2D600;
+  --on-accent: #111111;
+  --g1: #2A2A27;
+  --g2: #3D3D38;
+  --g3: #55554F;
+  --g4: #72726A;
+  --g5: #A3A39B;
+  --g6: #D6D6CF;
+  --bad: #DC2626;
+  --good: #047857;
+  --floor: #1D1D1B;
+  --floor-line: #34342F;
+  --black: #0A0A0A;
+  --font-display: 'Archivo';
+  --font-mono: 'JetBrains Mono';
+  --display-stretch: 125%;
+  /* set by the engine at run time: one stage unit in pixels, the stage size, its offset */
+  --u: 0.5px; --sw: 1920; --sh: 1080; --ox: 0px; --oy: 0px;
+}
