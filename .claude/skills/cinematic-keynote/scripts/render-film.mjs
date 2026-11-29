@@ -27,7 +27,9 @@
 //                --music-level moves it up or down in dB (default 0)
 //   --subtitles  show each spoken line on screen in phrases and write a .srt file. For each step the line
 //                stands in the first of three places (low, higher, top) that keeps clear of the slide's own
-//                words; data-subs="bottom | high | top" on a slide's <section> settles it by hand
+//                words, and is left out of the picture when the slide already shows those words (the .srt
+//                keeps every line); data-subs="bottom | high | top | none" on a slide's <section> settles it
+//                by hand, and a list ("high,none") gives one value per build step
 //   --seed       chance (scattered points, small variations) is drawn from a fixed seed, so the same deck gives
 //                the same picture every time; another number gives another variation
 //   --lufs       integrated loudness of the finished film (default -14; the true peak is kept under -1 dBTP)
@@ -235,11 +237,13 @@ await page.evaluate((subs) => document.documentElement.classList.add('film', 'fi
 await page.evaluate(() => {
   const p = document.createElement('p'); p.id = 'film-sub'; p.setAttribute('dir', 'auto'); document.body.appendChild(p);
   // Where the subtitles of a step stand: low, higher, or at the top: the first place that keeps clear of
-  // the scene's own words. A slide can settle it itself with data-subs="bottom | high | top".
-  window.__subPlace = (longest) => {
+  // the scene's own words. A line whose words are already on the slide is not shown at all: it would only
+  // cover the picture. A slide can settle it itself with data-subs="bottom | high | top | none"; a list
+  // ("high,none") gives one value per build step.
+  window.__subPlace = (longest, line) => {
     const sub = document.getElementById('film-sub'), sc = QX.scenes[QX.deck.i], slide = sc && sc.el, stageEl = document.getElementById('stage');
     if (!sub || !slide || !stageEl) return 'bottom';
-    const stage = stageEl.getBoundingClientRect(), boxes = [];
+    const stage = stageEl.getBoundingClientRect(), boxes = [], shown = [];
     // the words' places come from layout, not from the screen: a zoom in progress scales the slide, not its layout
     for (const el of slide.querySelectorAll('h1, h2, h3, p, li, span, b, blockquote, footer, pre, div')) {
       if (![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
@@ -249,9 +253,21 @@ await page.evaluate(() => {
       if (seen < 0.02 && !pending) continue;
       let x = 0, y = 0, n = el;
       while (n && n !== slide) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
-      if (n === slide) boxes.push([stage.left + x, stage.top + y, el.offsetWidth, el.offsetHeight]);
+      if (n === slide) { boxes.push([stage.left + x, stage.top + y, el.offsetWidth, el.offsetHeight]); shown.push([...el.childNodes].filter((c) => c.nodeType === 3).map((c) => c.textContent).join(' ')); }
     }
-    const forced = slide.dataset.subs, order = forced === 'top' ? ['top'] : forced === 'high' ? ['high'] : forced === 'bottom' ? [''] : ['', 'high', 'top'];
+    const list = String(slide.dataset.subs || '').split(',').map((x) => x.trim()).filter(Boolean);
+    const forced = list.length ? list[Math.min(QX.deck.step, list.length - 1)] : '';
+    if (forced === 'none') return 'none';
+    if (!forced && line) {
+      // the share of the spoken words that the viewer can already read on the slide
+      const SKIP = new Set('a an the of and to is it in on at that this so'.split(' '));
+      const words = (t) => String(t).toLowerCase().replace(/%/g, ' percent ').replace(/[^\p{L}\p{N}.\s]/gu, ' ').split(/\s+/).map((w) => w.replace(/^\.+|\.+$/g, '')).filter((w) => w && !SKIP.has(w));
+      const said = words(line), pool = words(shown.join(' '));
+      let hit = 0;
+      for (const w of said) { const i = pool.indexOf(w); if (i >= 0) { hit += 1; pool.splice(i, 1); } }
+      if (said.length && hit / said.length >= 0.7) return 'none'; // already on the slide
+    }
+    const order = forced === 'top' ? ['top'] : forced === 'high' ? ['high'] : forced === 'bottom' ? [''] : ['', 'high', 'top'];
     const was = sub.textContent;
     sub.textContent = longest;
     let pick = order[0], least = Infinity;
@@ -309,13 +325,15 @@ for (; ; f++) {
       if (p && p.voice && p.text) {
         const parts = cueText(p.text, H > W ? 30 : 42), total = parts.reduce((a, c) => a + c.length, 0);
         let at = t + VOICE_IN;
-        parts.forEach((c, k) => { const d = (p.voice.seconds * c.length) / total; cues.push({ from: at, to: k === parts.length - 1 ? at + d + 0.35 : at + d, text: c }); at += d; });
-        if (subtitles) marks[marks.length - 1].subtitles = await page.evaluate((x) => window.__subPlace(x), parts.reduce((a, c) => (c.length > a.length ? c : a), ''));
+        const place = subtitles ? await page.evaluate(([x, y]) => window.__subPlace(x, y), [parts.reduce((a, c) => (c.length > a.length ? c : a), ''), p.text]) : null;
+        if (place) marks[marks.length - 1].subtitles = place;
+        // every phrase goes to the .srt file; it is burned into the picture unless the slide already says it
+        parts.forEach((c, k) => { const d = (p.voice.seconds * c.length) / total; cues.push({ from: at, to: k === parts.length - 1 ? at + d + 0.35 : at + d, text: c, burn: place !== 'none' }); at += d; });
       }
     }
   }
   if (subtitles) {
-    const cue = cues.find((c) => t >= c.from && t < c.to), txt = cue ? cue.text : '';
+    const cue = cues.find((c) => c.burn && t >= c.from && t < c.to), txt = cue ? cue.text : '';
     if (txt !== subNow) { subNow = txt; await page.evaluate((x) => { document.getElementById('film-sub').textContent = x; }, txt); }
   }
   const shot = await cdp.send('Page.captureScreenshot', jpeg ? { format: 'jpeg', quality: draft ? 82 : 93 } : { format: 'png', optimizeForSpeed: true });

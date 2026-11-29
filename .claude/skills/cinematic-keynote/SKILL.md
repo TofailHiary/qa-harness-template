@@ -3,7 +3,7 @@ name: cinematic-keynote
 description: Use whenever the user asks for a presentation, keynote, pitch, launch or investor deck that should impress, a cinematic, animated or 3D slide show, a video of a deck, or a 3D motion-graphics film that explains an idea or facts, on any topic. Builds a self-playing 3D keynote page with sound from a tested kit and renders it to MP4 with voice and subtitles. Not for editable slides (pptx, Google Slides), documents, dashboards, promo films or trailers of the real product, or screen-recorded demos.
 compatibility: Node 18+. Playwright with Chromium to look at a deck and to render a film. ffmpeg and ffprobe for a film. Python with edge-tts for a synthetic voice (recorded voice files work without it). An Artifact tool or any static host to publish a deck. scripts/check-env.mjs reports what this machine has.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Cinematic keynote

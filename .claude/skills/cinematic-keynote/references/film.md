@@ -196,8 +196,12 @@ node scripts/narrate.mjs <deck> --out <film>/narration --only 07   # one line ag
   a `.srt` file next to the film. Narrated films for a feed should have them: feeds autoplay muted.
   The plate keeps clear of the slide's own words by itself: for each step the renderer takes the
   first of three places (low, higher, top) that covers none of them, and notes its choice in
-  `chapters.json`. It cannot see words pinned in the 3D world or drawn in a picture: when those sit
-  low, put `data-subs="high"` (or `top`, `bottom`) on the slide's `<section>`. Look at the stills.
+  `chapters.json`. A line whose words the slide already shows (the voice reads the headline, or a
+  number that stands on a card) is not burned into the picture at all: it would only cover it. The
+  `.srt` file keeps every line. The renderer cannot see words pinned in the 3D world, built from
+  cubes or drawn in a picture: for those, put `data-subs` on the slide's `<section>`: `high`, `top`
+  or `bottom` to place the plate, `none` to leave it out, or a list with one value per build step
+  (`data-subs="bottom,none"`). Look at the stills.
 - Voices: `python -m edge_tts --list-voices` lists them all (English, Arabic, German, Spanish and
   many more). The default tool sends each line's text to Microsoft's online speech service, so do
   not narrate text that must stay private; use recorded files instead.

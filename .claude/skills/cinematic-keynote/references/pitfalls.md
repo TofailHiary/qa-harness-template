@@ -136,6 +136,11 @@ source line. The renderer chooses, per step, the first of three places that keep
 slide's text (low, higher, top) and writes its choice to `chapters.json`. It cannot see words pinned
 in the 3D world: when a label sits low, settle it on the slide with `data-subs="high"`.
 
+**A subtitle that repeats the headline.** In a film of a deck the voice often reads what the slide
+says, and the subtitle then shows the same sentence a second time, on top of the picture. The
+renderer leaves a line out of the picture when seven in ten of its words are already on the slide;
+words built in 3D or drawn in an image it cannot read, so mark those slides `data-subs="none"`.
+
 **One orphan word as a subtitle.** Cutting a line greedily leaves "comparison." alone on screen. The
 splitter cuts a long sentence into even parts, at a comma where there is one; check the `.srt`.
 
