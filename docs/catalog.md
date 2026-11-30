@@ -72,6 +72,16 @@ Generated from `catalog.json` by `python scripts/validate.py --fix-catalog-doc`.
 | `production` | `latent-pattern-sweep`, `prod-sentinel` |
 | `collaboration` | `test-together`, `demo-creator`, `automation-writer`, `cinematic-keynote`, `promo-film` |
 
+## Companion skills (third-party)
+
+Outside skill sets the video skills work with (`python scripts/companions.py list | install | check`). Vendored packs are installed with the skills that use them; fetched packs are downloaded at the pinned commit by `python scripts/media_setup.py`.
+
+| Pack | Kind | Repository @ commit | Licence | Skills | Used by |
+|---|---|---|---|---|---|
+| `threejs-skills` | vendored | `CloudAI-X/threejs-skills` @ `0e18186` | MIT | `threejs-animation`, `threejs-asset-pipeline`, `threejs-fundamentals`, `threejs-geometry`, `threejs-interaction`, `threejs-lighting`, `threejs-loaders`, `threejs-materials`, `threejs-performance`, `threejs-postprocessing`, `threejs-react-three-fiber`, `threejs-shaders`, `threejs-textures` | `cinematic-keynote`, `promo-film` |
+| `video-director` | vendored | `win4r/video-director` @ `37d500e` | MIT | `video-director` | `cinematic-keynote`, `promo-film` |
+| `remotion-skills` | fetched | `remotion-dev/skills` @ `10b5cd0` | none declared in the repository: not copied into this template, downloaded from the source on the user's machine | `remotion-best-practices` | `cinematic-keynote`, `promo-film` |
+
 ## Core files (installed with every project-level install)
 
 - `.claude/CLAUDE.md`

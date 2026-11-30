@@ -24,9 +24,13 @@ Template mode checks:
   * MCP template: no @latest, no Windows-only `cmd /c` wrapper (render_mcp.py adds it on Windows)
   * run records: verdict_check.py accepts the consistent fixture and rejects the tampered one
   * capability matrix lists every skill exactly once; every evals/evals.json parses
+  * companion skills (catalog.json -> companions): a vendored folder matches its UPSTREAM.json and carries its
+    licence; a fetched one is never tracked and is git-ignored. Companions are third-party text: the template's
+    own conventions, link check and privacy scan do not apply to them; the integrity check does
 Exit 1 on any ERROR; warnings do not fail.
 """
 import argparse
+import hashlib
 import io
 import json
 import os
@@ -42,6 +46,13 @@ TEXT_EXT = {".md", ".py", ".js", ".json", ".sh", ".template", ".html", ".txt", "
 SKIP_DIRS = {".git", "node_modules", "__pycache__", "qa-evidence", "out", ".playwright-mcp",
              "vendor"}   # third-party minified libraries (cinematic-keynote ships three.js): not the template's own text
 PRIVATE_FILE = os.path.join(HERE, "private-patterns.json")   # git-ignored; never shipped
+COMPANIONS = set()          # third-party skill folders (catalog.json -> companions), filled in main()
+COMPANION_IGNORED = {"node_modules", "__pycache__", ".git"}    # the folders scripts/companions.py leaves out
+
+
+def in_companion(p):
+    r = rel(p)
+    return any(r.startswith(".claude/skills/%s/" % c) for c in COMPANIONS)
 
 # ---------------------------------------------------------------------------------------------------
 # Privacy scan - the mechanism
@@ -136,7 +147,8 @@ def frontmatter(text):
 
 def check_skills(catalog):
     skills_dir = os.path.join(ROOT, ".claude", "skills")
-    on_disk = sorted(d for d in os.listdir(skills_dir) if os.path.isfile(os.path.join(skills_dir, d, "SKILL.md")))
+    on_disk = sorted(d for d in os.listdir(skills_dir)
+                     if os.path.isfile(os.path.join(skills_dir, d, "SKILL.md")) and d not in COMPANIONS)
     in_catalog = sorted(catalog["skills"].keys())
     for s in on_disk:
         if s not in in_catalog:
@@ -270,7 +282,7 @@ def check_text_hygiene():
 def check_links():
     link_re = re.compile(r"\[[^\]]*\]\(([^)\s#]+)(#[^)]*)?\)")
     for p in files():
-        if not p.endswith(".md"):
+        if not p.endswith(".md") or in_companion(p):
             continue
         text = read(p)
         for target, _ in link_re.findall(text):
@@ -300,7 +312,7 @@ def check_privacy():
     lits, pats = load_private()
     patterns = SHAPE_PATTERNS + [(p, "private pattern: " + why) for p, why in pats]
     for p in files():
-        if not is_text(p):
+        if not is_text(p) or in_companion(p):
             continue
         r = rel(p)
         text = read(p)
@@ -343,6 +355,17 @@ def catalog_doc(catalog):
     lines += ["", "## Groups", "", "| Group | Skills |", "|---|---|"]
     for g, members in catalog["groups"].items():
         lines.append("| `%s` | %s |" % (g, ", ".join("`%s`" % m for m in members)))
+    comp = [(k, v) for k, v in (catalog.get("companions") or {}).items() if not k.startswith("_")]
+    if comp:
+        lines += ["", "## Companion skills (third-party)", "",
+                  "Outside skill sets the video skills work with (`python scripts/companions.py list | install | check`). "
+                  "Vendored packs are installed with the skills that use them; fetched packs are downloaded at the "
+                  "pinned commit by `python scripts/media_setup.py`.", "",
+                  "| Pack | Kind | Repository @ commit | Licence | Skills | Used by |", "|---|---|---|---|---|---|"]
+        for name, meta in comp:
+            lines.append("| `%s` | %s | `%s` @ `%s` | %s | %s | %s |" % (
+                name, meta.get("kind"), meta.get("repo"), str(meta.get("commit"))[:7], meta.get("license"),
+                ", ".join("`%s`" % x for x in meta.get("skills", [])), ", ".join("`%s`" % x for x in meta.get("used_by", []))))
     lines += ["", "## Core files (installed with every project-level install)", ""]
     for f in catalog["core"]["files"]:
         lines.append("- `%s`" % f)
@@ -388,7 +411,7 @@ def _skill_files():
     d = os.path.join(ROOT, ".claude", "skills")
     for s in sorted(os.listdir(d)):
         p = os.path.join(d, s, "SKILL.md")
-        if os.path.isfile(p):
+        if os.path.isfile(p) and s not in COMPANIONS:
             yield s, p
 
 
@@ -443,7 +466,7 @@ def check_conventions():
         if not p.endswith(".md"):
             continue
         r = rel(p)
-        if r.startswith("docs/maintainers/"):
+        if r.startswith("docs/maintainers/") or in_companion(p):
             continue
         text = read(p)
         for m in re.finditer(r"Verified N of M[^`\n|]*", text):
@@ -565,6 +588,74 @@ def check_license():
         ERR.append("README.md must link the license: [LICENSE](LICENSE)")
 
 
+def check_companions(catalog):
+    """Third-party skill folders: pinned to a commit, licensed, not edited; a fetched one is never stored here."""
+    comp = {k: v for k, v in (catalog.get("companions") or {}).items() if not k.startswith("_")}
+    skills_dir = os.path.join(ROOT, ".claude", "skills")
+    gi_path = os.path.join(ROOT, ".gitignore")
+    gi = read(gi_path) if os.path.exists(gi_path) else ""
+    seen = set()
+    for pname, p in comp.items():
+        for key in ("kind", "repo", "commit", "license", "skills", "used_by"):
+            if key not in p:
+                ERR.append("catalog.json companions.%s: missing %r" % (pname, key))
+        kind = p.get("kind")
+        if kind not in ("vendored", "fetched"):
+            ERR.append("catalog.json companions.%s: kind must be 'vendored' or 'fetched'" % pname)
+        if not re.fullmatch(r"[0-9a-f]{40}", str(p.get("commit", ""))):
+            ERR.append("catalog.json companions.%s: commit must be a full 40-character SHA, never a branch" % pname)
+        for u in p.get("used_by", []):
+            if u not in catalog["skills"]:
+                ERR.append("catalog.json companions.%s: used_by names %r, which is not a template skill" % (pname, u))
+        for name in p.get("skills", []):
+            if name in catalog["skills"]:
+                ERR.append("catalog.json companions.%s: %r is also a template skill" % (pname, name))
+            if name in seen:
+                ERR.append("catalog.json companions: %r is listed twice" % name)
+            seen.add(name)
+            folder = os.path.join(skills_dir, name)
+            if kind == "fetched":
+                r = subprocess.run(["git", "ls-files", "--", ".claude/skills/%s" % name], cwd=ROOT, capture_output=True, text=True)
+                if r.returncode == 0 and r.stdout.strip():
+                    ERR.append(".claude/skills/%s is tracked by git: the fetched companion %s may not be stored in the "
+                               "template (%s)" % (name, pname, p.get("license")))
+                if ".claude/skills/%s/" % name not in gi:
+                    ERR.append(".gitignore must contain .claude/skills/%s/ (the fetched companion %s can be installed "
+                               "next to the template's own skills)" % (name, pname))
+                continue
+            if not os.path.isfile(os.path.join(folder, "SKILL.md")):
+                ERR.append("companion %s (%s) is missing: python scripts/companions.py vendor %s" % (name, pname, pname))
+                continue
+            fm = frontmatter(read(os.path.join(folder, "SKILL.md"))) or {}
+            if fm.get("name") != name:
+                ERR.append("companion %s: frontmatter name %r != folder" % (name, fm.get("name")))
+            if not os.path.isfile(os.path.join(folder, "LICENSE")):
+                ERR.append("companion %s: no LICENSE file (the %s licence travels with every copy)" % (name, p.get("license")))
+            try:
+                up = json.loads(read(os.path.join(folder, "UPSTREAM.json")))
+            except Exception as e:
+                ERR.append("companion %s: UPSTREAM.json missing or invalid (%s)" % (name, e))
+                continue
+            if up.get("commit") != p.get("commit") or not str(up.get("repository", "")).endswith("/" + str(p.get("repo"))):
+                ERR.append("companion %s: UPSTREAM.json records %s @ %s, catalog.json pins %s @ %s" % (
+                    name, up.get("repository"), str(up.get("commit"))[:7], p.get("repo"), str(p.get("commit"))[:7]))
+            have = {}
+            for dirpath, dirnames, filenames in os.walk(folder):
+                dirnames[:] = [d for d in dirnames if d not in COMPANION_IGNORED]
+                for f in filenames:
+                    fp = os.path.join(dirpath, f)
+                    rp = os.path.relpath(fp, folder).replace("\\", "/")
+                    if rp not in ("UPSTREAM.json", "LICENSE"):
+                        with open(fp, "rb") as fh:
+                            have[rp] = hashlib.sha256(fh.read()).hexdigest()
+            want = up.get("files") or {}
+            changed = sorted(set([f for f in want if have.get(f) != want[f]] + [f for f in have if f not in want]))
+            if changed:
+                ERR.append("companion %s: %d file(s) differ from %s @ %s (%s): companions are not edited here; "
+                           "python scripts/companions.py vendor %s restores them" % (
+                               name, len(changed), p.get("repo"), str(p.get("commit"))[:7], ", ".join(changed[:3]), pname))
+
+
 def check_docs_consistency(catalog):
     p = os.path.join(ROOT, "docs", "capability-matrix.md")
     t = read(p) if os.path.exists(p) else ""
@@ -634,6 +725,8 @@ def main():
         check_installed()
     else:
         catalog = json.loads(read(os.path.join(ROOT, "catalog.json")))
+        COMPANIONS.update(n for k, v in (catalog.get("companions") or {}).items() if not k.startswith("_")
+                          for n in v.get("skills", []))
         check_skills(catalog)
         check_json_and_hooks()
         check_text_hygiene()
@@ -644,6 +737,7 @@ def main():
         check_guards_and_mcp()
         check_run_records_and_evals()
         check_docs_consistency(catalog)
+        check_companions(catalog)
         check_license()
         check_catalog_doc(catalog, args.fix_catalog_doc)
     for w in WARN:

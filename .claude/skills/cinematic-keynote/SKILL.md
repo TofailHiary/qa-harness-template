@@ -1,9 +1,9 @@
 ---
 name: cinematic-keynote
 description: Use whenever the user asks for a presentation, keynote, pitch, launch or investor deck that should impress, a cinematic, animated or 3D slide show, a video of a deck, or a 3D motion-graphics film that explains an idea or facts, on any topic. Builds a self-playing 3D keynote page with sound from a tested kit and renders it to MP4 with voice and subtitles. Not for editable slides (pptx, Google Slides), documents, dashboards, promo films or trailers of the real product, or screen-recorded demos.
-compatibility: Node 18+. Playwright with Chromium to look at a deck and to render a film. ffmpeg and ffprobe for a film. Python with edge-tts for a synthetic voice (recorded voice files work without it). An Artifact tool or any static host to publish a deck. scripts/check-env.mjs reports what this machine has.
+compatibility: Node 18+. Playwright with Chromium to look at a deck and to render a film. ffmpeg and ffprobe for a film. Python with edge-tts for a free synthetic voice, or a Google AI key for a directed one (recorded voice files work without either). An Artifact tool or any static host to publish a deck. scripts/check-env.mjs reports what this machine has.
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
 ---
 
 # Cinematic keynote
@@ -33,6 +33,7 @@ real frames to get right; every hour spent rebuilding them is an hour not spent 
 | Both a deck and its film | Steps 1 to 8. Usually the film is a shorter cut of the deck's script |
 | A promo that shows the real product on screen (captured screens, a camera that follows the voice), or a movie-style trailer of type cards | The `promo-film` skill when the project has it. Without it, this kit can carry real screenshots on its `screens` set inside a 3D film: say that it is a different kind of film |
 | Recorded footage cut, captioned or dressed with graphics (a talking head, a screen recording) | Not this kit: the Remotion companion, directed by `references/film.md` (see `references/companions.md`) |
+| The video-director companion is loaded too | It directs and checks; this kit still builds the film (`references/companions.md`, section 4) |
 | A narrated walkthrough of a real application | The `demo-creator` skill when the project has it |
 | Slides to edit, export or email as a file; a report to read | The wrong tool: a slides or document skill |
 
@@ -151,6 +152,7 @@ off, and that changes the script, the timing and the first three seconds. Then:
 ```bash
 node scripts/narrate.mjs <deck> --dry                                   # the spoken lines and their lengths
 node scripts/narrate.mjs <deck> --out <film>/narration                  # speak them (or put recordings there)
+node scripts/narrate.mjs <deck> --out <film>/narration --provider google --voice Kore   # directed, paid, checked
 node scripts/render-film.mjs <deck> --out <film>/film.mp4 --draft       # half size, fast: judge the rhythm
 node scripts/render-film.mjs <deck> --out <film>/film.mp4 --narration <film>/narration --subtitles
 node scripts/render-film.mjs <deck> --out <film>/reel.mp4 --size 1080x1920 --from stairs --to sea

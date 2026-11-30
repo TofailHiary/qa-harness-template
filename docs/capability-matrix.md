@@ -63,6 +63,13 @@ needs DB, `security-auditor` needs any[API, Browser]; `reporter` and `qa-verdict
 Sub-agent use itself is a policy knob (§16): when disabled, orchestrators run the lanes and the audit
 in-session.
 
+## Companion skills (third-party)
+
+Not template skills and not capability-gated: outside skill sets installed with `cinematic-keynote` and
+`promo-film` (see [media-toolchain.md](media-toolchain.md)). The `threejs-*` pack and `video-director` are
+vendored (MIT, pinned in `catalog.json -> companions`); `remotion-best-practices` is fetched at its pinned commit
+by `scripts/media_setup.py`. A QA run never needs them.
+
 ## How a gated skill behaves when off
 
 Each `required`/`any[...]` skill opens with a guard block. If its capability is `off` in §2 it prints,

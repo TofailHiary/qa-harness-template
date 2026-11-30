@@ -1,0 +1,12 @@
+{
+ "pack": "threejs-skills",
+ "repository": "https://github.com/CloudAI-X/threejs-skills",
+ "commit": "0e181866f095b5f06d005133876e926515390d95",
+ "path": "skills/threejs-loaders",
+ "license": "MIT",
+ "kind": "vendored",
+ "note": "Written by scripts/companions.py. Every file below is the repository's own at that commit; text files are stored with LF line endings and no BOM. Do not edit them here: a changed file is reported by `companions.py check` and by the template's validator.",
+ "files": {
+  "SKILL.md": "ddf6ed2d7dfc809ce722482541fe88af7d349cd8066a4617fabaea865a2a831d"
+ }
+}

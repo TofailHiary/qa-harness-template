@@ -1,0 +1,9 @@
+{
+  "name": "cinematic-keynote-tools",
+  "private": true,
+  "version": "1.2.0",
+  "description": "What the skill's scripts need from npm: Playwright, to look at a deck and to render a film. Run npm install in this folder, then npx playwright install chromium (python scripts/media_setup.py in the template does both).",
+  "dependencies": {
+    "playwright": "1.59.1"
+  }
+}

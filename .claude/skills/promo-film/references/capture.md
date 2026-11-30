@@ -40,7 +40,8 @@ await cap.close();
   uses `type: 'type', base: '<empty state>'`.
 - A long run (a job in progress) is several states a few seconds apart; the film plays them as a `cycle`.
 
-Playwright is not installed with the kit: `npm i -D playwright` and `npx playwright install chromium`.
+Playwright is not installed with the kit: `npm i -D playwright@1.59.1` (the version the template's other video
+skills pin, so one browser download serves them all) and `npx playwright install chromium`.
 
 ## Privacy and honesty
 

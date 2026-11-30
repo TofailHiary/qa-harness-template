@@ -21,6 +21,9 @@ const { renderMedia, selectComposition } = require(path.join(FILM, 'node_modules
   const final = path.join(out, `${id}${draft ? '-draft' : ''}.mp4`);
   const t0 = Date.now();
   const serveUrl = await bundle({ entryPoint: path.join(FILM, 'src', 'index.ts'), publicDir: path.join(FILM, 'public') });
+  // bundle() copies all of public/ (about 1 GB) into the temp folder and never removes it: 166 left-over copies
+  // filled 98 GB of C: by 2026-11-29. Delete this run's copy when the process ends, after an error too.
+  process.on('exit', () => { try { if (path.basename(serveUrl).startsWith('remotion-webpack-bundle-')) fs.rmSync(serveUrl, { recursive: true, force: true, maxRetries: 3 }); } catch { /* best effort */ } });
   const composition = await selectComposition({ serveUrl, id, inputProps: {} });
   let last = -1;
   await renderMedia({

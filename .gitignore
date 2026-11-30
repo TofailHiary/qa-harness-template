@@ -13,6 +13,9 @@ qa-evidence/
 .claude/skills/demo-creator/templates/out/
 .claude/skills/demo-creator/templates/*.mp4
 
+# Companion skills fetched at their pinned commit (no licence that allows storing them here)
+.claude/skills/remotion-best-practices/
+
 # Caches / installs
 .claude/hooks/__pycache__/
 **/__pycache__/

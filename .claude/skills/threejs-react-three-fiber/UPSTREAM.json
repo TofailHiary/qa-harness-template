@@ -1,0 +1,12 @@
+{
+ "pack": "threejs-skills",
+ "repository": "https://github.com/CloudAI-X/threejs-skills",
+ "commit": "0e181866f095b5f06d005133876e926515390d95",
+ "path": "skills/threejs-react-three-fiber",
+ "license": "MIT",
+ "kind": "vendored",
+ "note": "Written by scripts/companions.py. Every file below is the repository's own at that commit; text files are stored with LF line endings and no BOM. Do not edit them here: a changed file is reported by `companions.py check` and by the template's validator.",
+ "files": {
+  "SKILL.md": "07c0f09516dce50c91c3d23c5baca83c35d161e1abe3d8460782aba56e9476fa"
+ }
+}

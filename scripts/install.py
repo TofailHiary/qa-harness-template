@@ -18,6 +18,12 @@ What "with dependencies" means for a project-level install:
     catalog.json), plus qa-standards.
 A user-level install copies skills only (no hooks, no rules, no agents - those are project scoped).
 
+Companion skills (catalog.json -> "companions", scripts/companions.py): outside skill sets the video skills work
+with. Installing a skill that uses them (or --full) also installs the vendored packs from this template, offline;
+a fetched pack (no licence that allows copies here) is named, and python scripts/media_setup.py downloads it at its
+pinned commit together with the libraries the video skills need (Playwright + Chromium, ffmpeg, the voices).
+--no-companions leaves them out.
+
 Preservation rules: an existing PROJECT-PROFILE.md, settings.json, harness-config.json, tool-bindings.json,
 .mcp.json, .gitignore and .gitattributes are NEVER overwritten; the template version is written next to them as
 <name>.new so you can merge by hand. Everything else is overwritten (use --dry-run to see the plan).
@@ -37,6 +43,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEMPLATE_ROOT = os.path.abspath(os.path.join(HERE, ".."))
 CATALOG_PATH = os.path.join(TEMPLATE_ROOT, "catalog.json")
+sys.path.insert(0, HERE)
+import companions  # noqa: E402  (scripts/companions.py, standard library only)
 
 SKILL_REF = re.compile(r"Skill\(([A-Za-z0-9_-]+)\)")
 AGENT_REF = re.compile(r"Agent\(([A-Za-z0-9_-]+)\)|subagent_type:\s*\"([A-Za-z0-9_-]+)\"")
@@ -151,6 +159,11 @@ def plan(catalog, args):
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):      # a Windows console (cp1252) cannot print every character: never crash on one
+        try:
+            stream.reconfigure(errors="replace")
+        except (AttributeError, ValueError):
+            pass
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--target", help="project root to install into (project-level)")
     ap.add_argument("--user", action="store_true", help="user-level install into ~/.claude/skills (skills only)")
@@ -160,7 +173,8 @@ def main():
     ap.add_argument("--with-scripts", action="store_true", help="also copy scripts/, docs/, catalog.json, README.md (implied by --full)")
     ap.add_argument("--dry-run", action="store_true", help="print the plan, copy nothing")
     ap.add_argument("--force", action="store_true", help="overwrite preserved config files too (writes no *.new)")
-    ap.add_argument("--list", action="store_true", help="list skills, groups and agents")
+    ap.add_argument("--list", action="store_true", help="list skills, groups, agents and companion skills")
+    ap.add_argument("--no-companions", action="store_true", help="do not install the companion skills of the selected skills")
     ap.add_argument("--runtime", choices=["claude", "codex", "opencode", "cline", "kilo"], default="claude",
                     help="also write what another agent runtime needs (scripts/runtime_adapters.py); default claude")
     args = ap.parse_args()
@@ -176,6 +190,12 @@ def main():
         print("\nAgents:")
         for name, meta in catalog["agents"].items():
             print("  %-22s %s (%s)" % (name, meta["file"], meta["capability"]))
+        packs, _ = companions.load_companions()
+        if packs:
+            print("\nCompanion skills (third-party; installed with the skills that use them):")
+            for name, meta in packs.items():
+                print("  %-22s %-9s %s @ %s, used by %s: %s" % (name, meta["kind"], meta["repo"], meta["commit"][:7],
+                                                         ", ".join(meta.get("used_by", [])), ", ".join(meta["skills"])))
         return
 
     if args.user and args.runtime != "claude":
@@ -193,12 +213,16 @@ def main():
 
     skills, agents, files = plan(catalog, args)
     preserve = set(catalog["core"].get("preserve_if_present", []))
+    packs, _ = companions.load_companions()
+    use_packs = [] if args.no_companions else companions.packs_used_by(packs, skills, everything=args.full)
 
     print("Template : %s" % TEMPLATE_ROOT)
     print("Target   : %s (%s)" % (dest_root, "user-level" if args.user else "project-level"))
     print("Skills   : %s" % ", ".join(skills))
     if not args.user:
         print("Agents   : %s" % (", ".join(agents) or "(none)"))
+    if use_packs:
+        print("Companions: %s" % ", ".join("%s (%s)" % (p, packs[p]["kind"]) for p in use_packs))
     print("Files    : %d" % len(files))
     copied = kept = 0
     for rel in files:
@@ -226,6 +250,22 @@ def main():
         os.makedirs(os.path.dirname(target), exist_ok=True)
         shutil.copyfile(src, target)
     print("Done: %d copied, %d preserved%s." % (copied, kept, " (dry run)" if args.dry_run else ""))
+    skills_root = os.path.join(dest_root, "skills") if args.user else os.path.join(dest_root, ".claude", "skills")
+    if use_packs:
+        if args.dry_run:
+            for p in use_packs:
+                print("  companion %-14s %s: %s" % (p, "copy from the template" if packs[p]["kind"] == "vendored" else
+                                                     "download at %s with scripts/media_setup.py" % packs[p]["commit"][:7],
+                                                     ", ".join(packs[p]["skills"])))
+        elif os.path.normcase(os.path.abspath(skills_root)) != os.path.normcase(os.path.abspath(companions.TEMPLATE_SKILLS)):
+            print("Companion skills:")
+            for name, status, detail in companions.install(skills_root, use_packs, packs, offline=True, force=args.force):
+                print("  %-9s %-28s %s" % (status, name, detail))
+        media = sorted({u for p in use_packs for u in packs[p].get("used_by", []) if u in skills})
+        print("\nVideo skills (%s): their libraries are not copied. Install and check them with" % ", ".join(media))
+        print("      python %s %s" % (os.path.join(TEMPLATE_ROOT, "scripts", "media_setup.py"),
+                                     "--user" if args.user else "--target %s" % dest_root))
+        print("      (Playwright + Chromium, ffmpeg, the voices, and the fetched companion skills at their pinned commits)")
     if not args.user and args.runtime != "claude":
         sys.path.insert(0, HERE)
         import runtime_adapters

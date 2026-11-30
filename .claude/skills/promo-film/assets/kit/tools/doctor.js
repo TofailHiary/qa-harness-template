@@ -52,7 +52,7 @@ const has = (cmd, args = ['-version']) => spawnSync(cmd, args, { encoding: 'utf8
   console.log(`  ${keys ? 'ok     ' : 'no     '} composed with Lyria through the same Google AI key`);
   console.log('  always  your own licensed track in public/music/, or a plain bed: node tools/music.js bed dark|warm');
   console.log('Only to capture real screens');
-  console.log(`  ${playwright ? 'ok     ' : 'no     '} Playwright${playwright ? '' : '   -> npm i -D playwright && npx playwright install chromium'}`);
+  console.log(`  ${playwright ? 'ok     ' : 'no     '} Playwright${playwright ? '' : '   -> npm i -D playwright@1.59.1 && npx playwright install chromium'}`);
   console.log(`Brand: ${b.name}, ${b.url}; ink ${b.colors.ink}, paper ${b.colors.paper}, accent ${b.colors.accent} with ${b.colors.onAccent} on it`);
   if (!(major >= 18 && has('ffmpeg') && has('ffprobe') && remotion)) process.exitCode = 2;
 })().catch((e) => { console.log('error:', e.message); process.exit(1); });

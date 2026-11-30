@@ -182,6 +182,7 @@ moments.
 node scripts/narrate.mjs <deck> --dry                       # list the lines with estimated lengths
 node scripts/narrate.mjs <deck> --out <film>/narration --voice en-US-AndrewNeural --rate -4%
 node scripts/narrate.mjs <deck> --out <film>/narration --only 07   # one line again after editing it
+node scripts/narrate.mjs <deck> --out <film>/narration --provider google --voice Kore --style-file brief.txt
 ```
 
 - One file per step with a `narration:` line: `NN-scene-step.wav`. Any voice works: put a person's
@@ -202,9 +203,18 @@ node scripts/narrate.mjs <deck> --out <film>/narration --only 07   # one line ag
   cubes or drawn in a picture: for those, put `data-subs` on the slide's `<section>`: `high`, `top`
   or `bottom` to place the plate, `none` to leave it out, or a list with one value per build step
   (`data-subs="bottom,none"`). Look at the stills.
+- **A directed voice** (`--provider google`): Gemini TTS on the user's own Google AI key, read from
+  `GOOGLE_API_KEY` in the environment and never printed. The brief (`--style` or `--style-file`) says
+  who speaks, to whom and how fast; only the line itself is spoken, and every brief ends with a rule
+  that forbids added words (a short line otherwise invites the model to go on). Each take is then
+  checked: a listener model writes down what it hears, a take whose words differ is made once more, and
+  `lines.json` keeps what was heard. One or two paid requests per line: run `--dry`, say what will be
+  spent, and stop when the key is refused (the script stops by itself) instead of trying again. A
+  project with an approved voice passes its voice name and brief; a film series keeps its voice.
 - Voices: `python -m edge_tts --list-voices` lists them all (English, Arabic, German, Spanish and
-  many more). The default tool sends each line's text to Microsoft's online speech service, so do
-  not narrate text that must stay private; use recorded files instead.
+  many more); Gemini voices go by name (Kore, Charon, Puck, Aoede, Erinome ...). Both send each line's
+  text to an online service (Microsoft's, Google's), so do not narrate text that must stay private;
+  use recorded files instead.
 - Adding or removing a step renumbers the files after it. Files are matched by scene and step, so old
   ones still fit; speak the script again into an empty folder when in doubt.
 

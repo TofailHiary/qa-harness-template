@@ -20,6 +20,11 @@
    and `python scripts/hook-redteam/runner.py --hooks <project>/.claude/hooks`.
 6. Read `CHANGELOG.md` for behaviour changes (for example the Bash guard became an allow-list of git
    verbs in 2.0, and git write denies moved from `settings.json` into the hooks).
+7. With the film skills installed: the installer also refreshes their vendored companion skills (a folder
+   whose pinned commit moved is replaced; one the companion tool did not write is kept). Run
+   `python qa-harness-template/scripts/media_setup.py --target /path/to/your/project` afterwards: it moves a
+   fetched companion to its new pin and installs a Playwright pin that changed
+   ([media-toolchain.md](media-toolchain.md)).
 
 ## Upgrading from 2.0 to 2.1
 

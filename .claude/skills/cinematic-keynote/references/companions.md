@@ -1,4 +1,4 @@
-# Companion skills: the three.js skills for new pictures, Remotion for footage
+# Companion skills: three.js for new pictures, Remotion for footage, video-director for directing
 
 Outside skill sets widen what this skill can do. All are optional. Look at the session's skill list
 first: if a companion is there, load it with the Skill tool at the moment described below; if it is not,
@@ -10,14 +10,19 @@ stop a deck or a film because a companion is missing.
 | `threejs-shaders`, `threejs-postprocessing`, `threejs-materials`, `threejs-lighting`, `threejs-geometry`, `threejs-animation`, `threejs-textures`, `threejs-performance`, `threejs-fundamentals`, `threejs-loaders` | community pack `threejs-skills` (MIT) | a scene needs a **picture the kit does not have** and you are about to write a custom set, a shader or an effect |
 | `remotion-best-practices` | the Remotion team (official) | **recorded footage** has to be cut, captioned or composed (a talking head, a screen recording, clips), or the team wants the film as a **Remotion project** |
 | `threejs-react-three-fiber` | the three.js pack | you are building 3D inside a Remotion film (its `ThreeCanvas` is React Three Fiber) |
+| `video-director` | `win4r/video-director` (MIT) | you **direct** a film: its gates, its fresh-context critic and its two checks (`scripts/qa_video.py` on a rendered film, `scripts/check_timeline.py` on a timeline in its schema). The kit stays the engine (section 4) |
 | `demo-creator` | the QA harness, when the project has it | the video is a narrated walkthrough of a **real application**, clicked through in a browser |
 | `promo-film` | the project, when it has it | the film is a **promo that shows the real product** (captured screens, a camera that follows the voice) or a movie-style **trailer** of type cards. It names this skill for talks, pitches and films in the lit 3D world: the line runs both ways |
 
-Install lines, if the user wants them: the 3D pack: `npx skills add CloudAI-X/threejs-skills`. Remotion
-inside a Remotion project: `npx remotion skills add`; anywhere else:
-`npx skills add remotion-dev/skills --skill remotion-best-practices`.
+Getting them: in a project with the QA harness template, installing this skill brings the three.js pack and
+`video-director` (the template carries both at a pinned commit, with their MIT licences), and
+`python scripts/media_setup.py --target <project>`, run from the template, downloads Remotion's skill at its
+pinned commit along with Playwright, ffmpeg and the voices. Without the template: the 3D pack with
+`npx skills add CloudAI-X/threejs-skills`; Remotion inside a Remotion project with `npx remotion skills add`,
+anywhere else with `npx skills add remotion-dev/skills --skill remotion-best-practices`; video-director by
+copying the `video-director` folder of `win4r/video-director` into the skills folder.
 
-Contents: which tool makes the film, Remotion, new 3D pictures (three.js skills), what glows.
+Contents: which tool makes the film, Remotion, new 3D pictures (three.js skills), what glows, video-director.
 
 ## 1. Which tool makes the film
 
@@ -26,6 +31,13 @@ Contents: which tool makes the film, Remotion, new 3D pictures (three.js skills)
 the film matches the deck exactly. (An earlier version of this page said the live page could not be
 rendered frame by frame because it runs on the real clock. That was wrong in its conclusion: the
 renderer gives the page a virtual clock, and the same page then draws one exact frame at a time.)
+
+**motion.md** (Markdown to video on Remotion) is where this kit's script format comes from. Its published
+npm package, version 0.0.1, does not start: tested on Node 22 on 2026-11-30, it stops with `SyntaxError: The
+requested module '../dist/index.js' does not provide an export named 'createVideoFromSlides'`, and through
+`npx` on Windows it exits with code 0, no output and no file, which looks like success. Do not install it for
+a film: write the script in the kit's `index.html`, render it with `render-film.mjs`, and use `handover.mjs`
+when the film has to become a Remotion project.
 
 Remotion is the right tool for three other jobs:
 
@@ -131,3 +143,23 @@ W.opts.glow = { strength: 0.8, radius: 0.5 };   // leave the line out for no glo
   exactly the accent or alarm colour. A set that must never glow (pictures, video) sets `noGlow: true`.
 - **Cost:** one extra half-size draw and the blur. On a slow machine the world switches the glow off by
   itself before it touches the shadows.
+
+## 4. video-director: a director next to the kit
+
+`video-director` is a method for any film written as code: the stance, the decisions before the treatment,
+gates between phases, a critic in a fresh context that defaults to reject, and two scripts. Much of
+`film.md` was distilled from it, so the two agree; where they differ for this kit, `film.md` wins, because
+it was measured on this engine. When both skills are loaded:
+
+- **The kit builds the film.** Its "build contract (any engine)" applies to what you add to the kit (a new
+  set, a new card), not to the engine: never rebuild the world, the score or the renderer in a page of
+  your own.
+- **Its gates and its critic fit this workflow.** Treatment before code, stills before the render, one fix
+  round after a fresh-context critique: they map onto steps 3 to 8.
+- **Its checks are a second opinion.** After `check-film.mjs`, run
+  `python <skills>/video-director/scripts/qa_video.py <film.mp4> --out <film>-qa` (needs numpy and Pillow):
+  it adds single-frame flashes, pops, cut detection, and contact sheets at phone size and of the first three
+  seconds. `check_timeline.py` reads a `timeline.json` in its own schema (its `references/briefs.md`): write
+  one only when a film is planned its way.
+- **It builds what no kit draws.** A lyric video, a character short, a kinetic-typography loop or another
+  look outside the lit 3D world: let video-director lead, and say that it is not this kit's film.

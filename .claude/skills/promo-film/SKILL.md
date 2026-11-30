@@ -3,7 +3,7 @@ name: promo-film
 description: Use whenever the user wants a promo, product, launch or explainer film that shows the real product on screen (captured screens, camera moves, a voice-over, music), or a cinematic teaser or movie-style trailer made of type cards, a ticking countdown and a deep voice, for social media or a launch. Works from the user's own description and asks which voice and music keys they have. Not for a 3D keynote film (cinematic-keynote) or a live click-through recording (demo-creator).
 compatibility: Node 18+, npm, ffmpeg and ffprobe. Remotion (installed by npm into the film project). Playwright with Chromium only to capture real screens. For the voice and the music a Google AI key, or a connected speech tool, or Python with edge-tts (free), or none (silent stand-ins and a built-in bed). tools/doctor.js reports what a machine has.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Promo film
@@ -32,6 +32,20 @@ and rules, and it wins over the defaults below.
   (the `demo-creator` skill if it is installed). This skill composes stills; it never records.
 - A talk, a pitch, or a film in a lit 3D world: the `cinematic-keynote` skill.
 - Cutting or grading existing video footage: this kit has no footage track.
+
+## Companion skills
+
+Outside skills this one works with when the session has them (the QA harness template installs them next to
+this skill; its `scripts/media_setup.py` fetches the Remotion one). Never stop a film because one is missing.
+
+- `remotion-best-practices`: Remotion beyond this kit's scenes (a new composition, captions over footage, maps,
+  Lottie, transparent renders). Inside the kit, the kit's own rules win.
+- `threejs-react-three-fiber` and the other `threejs-*` skills: 3D inside a scene. Add it to the film project,
+  never to the kit: `npm i @remotion/three@<the kit's Remotion version> three @react-three/fiber@8` (version 8
+  because the kit runs React 18).
+- `video-director`: directing and checking. Its gates and its fresh-context critic fit steps 4 to 9, and
+  `python <skills>/video-director/scripts/qa_video.py <film.mp4> --out <film>-qa` is a second opinion after
+  `finish.js`. This kit still builds the film: its build contract applies to what you add, never to the engine.
 
 ## Workflow
 

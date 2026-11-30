@@ -20,6 +20,9 @@ const { ROOT, flag, positional } = require('./lib');
   const out = path.join(ROOT, 'out', id, 'stills');
   fs.mkdirSync(out, { recursive: true });
   const serveUrl = await bundler.bundle({ entryPoint: path.join(ROOT, 'src', 'index.ts'), publicDir: path.join(ROOT, 'public') });
+  // bundle() copies all of public/ (about 1 GB) into the temp folder and never removes it: 166 left-over copies
+  // filled 98 GB of C: by 2026-11-29. Delete this run's copy when the process ends, after an error too.
+  process.on('exit', () => { try { if (path.basename(serveUrl).startsWith('remotion-webpack-bundle-')) fs.rmSync(serveUrl, { recursive: true, force: true, maxRetries: 3 }); } catch { /* best effort */ } });
   const composition = await renderer.selectComposition({ serveUrl, id, inputProps: {} });
   const files = [];
   for (const t of times) {

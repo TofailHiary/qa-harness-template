@@ -4,6 +4,36 @@ All notable changes to the QA harness template. Dates are ISO (YYYY-MM-DD).
 
 ## Unreleased
 
+- **Video toolchain and companion skills.** The template now carries what its two film skills work with and
+  installs the rest with one command. `catalog.json` gains a `companions` section, managed by the new
+  `scripts/companions.py`: the three.js skill pack (`CloudAI-X/threejs-skills`, 13 skills) and
+  `win4r/video-director` are vendored at pinned commits with their MIT licences and an `UPSTREAM.json` (a sha256
+  per file); Remotion's agent skills (`remotion-dev/skills`), which declare no licence, are never stored here and
+  are fetched at a pinned commit on the user's machine. `scripts/install.py` installs the vendored companions
+  with the skills that use them (`--no-companions` skips them, `--list` shows them) and names the new
+  `scripts/media_setup.py`, which installs and checks Playwright + Chromium (the version
+  `cinematic-keynote/package.json` pins), ffmpeg, edge-tts and video-director's Python packages, and with
+  `--smoke` renders a keynote film and a Remotion trailer to prove it. The validator checks companions for
+  integrity (pinned commit, licence present, no edited file, a fetched one never tracked) instead of the
+  template's own conventions; `docs/catalog.md` lists them; `check_deps.py` reports every Playwright and
+  Remotion pin and the companion commits. New `docs/media-toolchain.md`. motion.md's npm package (0.0.1) was
+  tested and does not start, so it is not installed; the keynote kit keeps using its script format.
+
+- **`cinematic-keynote` 1.2.0:** `narrate.mjs --provider google` speaks the narration with a directed Gemini
+  voice on the user's own key (a delivery brief; every take checked by a listener model and made once more when
+  its words differ; a clear stop when the key is refused; the key never printed), next to the free edge-tts
+  default. `check-env.mjs` reports that route and names the pinned Playwright install; the skill ships a
+  `package.json` that pins Playwright 1.59.1 (the version demo-creator uses). `companions.md` adds
+  `video-director` (it directs and checks; the kit stays the engine) and records the motion.md test.
+
+- **`promo-film` 1.0.1:** the render and stills tools delete the copy of `public/` that Remotion's `bundle()`
+  leaves in the temp folder (left-over copies once filled 98 GB of a disk); a "Companion skills" section
+  (Remotion, 3D with `@remotion/three` and React Three Fiber 8, video-director); the Playwright install hint
+  is pinned to 1.59.1.
+
+- `scripts/install.py --list` no longer stops with an encoding error on a Windows console that cannot print
+  every character.
+
 - New utility skill **`promo-film`** (collaboration group): builds a narrated promo film that shows the real
   product (captured screens, a camera, a cursor, labels, counted numbers) or a teaser trailer (type cards on a
   clock, one glimpse, silence, the title) from a bundled film kit: a Remotion engine with both scene sets,

@@ -5,14 +5,17 @@
 //
 // Prints one line per tool with what was found and, when something is missing, the command that
 // installs it. Exit code 0 when a deck can be checked; 1 when not even that is possible.
-// Nothing is installed or changed by this script.
+// Nothing is installed or changed by this script. In the QA harness template, python scripts/media_setup.py
+// installs what is missing (the Playwright this skill's package.json pins, Chromium, ffmpeg, edge-tts).
 import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { loadPlaywright, chromiumArgs, FFMPEG, FFPROBE, argv } from './lib/common.mjs';
+import { hasKey } from './lib/google.mjs';
 
 const { has } = argv();
 const software = has('software');
 const rows = [];
-const add = (what, ok, found, fix = '') => rows.push({ what, ok, found, fix });
+const add = (what, ok, found, fix = '', optional = false) => rows.push({ what, ok, found, fix, optional });
 const ver = (bin, args = ['-version']) => { const r = spawnSync(bin, args, { encoding: 'utf8' }); return r.error || r.status !== 0 ? null : (r.stdout || r.stderr || '').split('\n')[0].trim(); };
 
 // Node
@@ -30,7 +33,8 @@ let pw = null;
   console.error = () => {};
   try { pw = loadPlaywright(); } catch { missing = true; }
   process.exit = exit; console.error = err;
-  if (missing || !pw) add('Playwright', false, 'not found', 'npm i -D playwright && npx playwright install chromium   (in any folder; then set PLAYWRIGHT_PATH to that folder)');
+  const skillDir = fileURLToPath(new URL('..', import.meta.url));
+  if (missing || !pw) add('Playwright', false, 'not found', `npm install --prefix "${skillDir}" && npx --prefix "${skillDir}" playwright install chromium   (the version this skill's package.json pins; or any folder that has Playwright, named in PLAYWRIGHT_PATH)`);
 }
 if (pw) {
   try {
@@ -65,13 +69,17 @@ add('ffprobe', !!fp, fp ? fp.slice(0, 60) : 'not found', fp ? '' : ffFix);
 // a voice: Python with edge-tts (optional; recorded files work without it)
 const py = process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
 const tts = ver(py, ['-m', 'edge_tts', '--version']);
-add('Narration voice (edge-tts)', !!tts, tts ? tts.slice(0, 40) : 'not found', tts ? '' : `${py} -m pip install edge-tts   (optional: recorded voice files work without it)`);
+add('Narration voice (edge-tts)', !!tts, tts ? tts.slice(0, 40) : 'not found', tts ? '' : `${py} -m pip install edge-tts   (optional: recorded voice files work without it)`, true);
+// a directed voice: Gemini TTS on the user's own key (optional; the key is never shown)
+const key = hasKey();
+add('Directed voice (Gemini)', key, key ? 'a Google AI key is set (not shown): narrate.mjs --provider google' : 'no key', key ? '' : 'optional: GOOGLE_API_KEY in the environment for narrate.mjs --provider google (paid; never paste a key into a chat)', true);
 
 const w = Math.max(...rows.map((r) => r.what.length));
-for (const r of rows) console.log(`${r.ok ? 'ok     ' : 'MISSING'}  ${r.what.padEnd(w)}  ${r.found}${r.fix ? `\n         ${' '.repeat(w)}  -> ${r.fix}` : ''}`);
+for (const r of rows) console.log(`${r.ok ? 'ok     ' : r.optional ? 'no     ' : 'MISSING'}  ${r.what.padEnd(w)}  ${r.found}${r.fix ? `\n         ${' '.repeat(w)}  -> ${r.fix}` : ''}`);
 const film = canLook && ff && fp;
 console.log('');
 console.log(`look at a deck (check-deck.mjs):   ${canLook ? 'yes' : 'no'}`);
 console.log(`render a film (render-film.mjs):   ${film ? (gpu && !/swiftshader|llvmpipe|software/i.test(gpu) ? 'yes, on the graphics card' : 'yes, in software (slow: use --draft first, keep films short)') : 'no'}`);
-console.log(`speak a narration (narrate.mjs):   ${tts && ff ? 'yes' : 'no (recorded files named NN-scene-step.wav work instead)'}`);
+const voices = [tts && ff && 'edge', key && ff && 'google'].filter(Boolean);
+console.log(`speak a narration (narrate.mjs):   ${voices.length ? `yes (--provider ${voices.join(' or ')})` : 'no (recorded files named NN-scene-step.wav work instead)'}`);
 process.exit(canLook ? 0 : 1);

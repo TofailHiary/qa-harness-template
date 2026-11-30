@@ -37,7 +37,8 @@ methods, gates and safeguards were kept. See [CHANGELOG.md](CHANGELOG.md) for wh
 
 Beside the cycle sit the production watchers (`prod-sentinel`, `latent-pattern-sweep`), the computed-output
 checker (`ai-output-eval`), the collaboration tools (`test-together` pair-testing, `demo-creator` narrated
-videos, `automation-writer`), and the communication skills (`explainer`, `release-note`). The bootstrap
+videos, `automation-writer`), the film makers (`cinematic-keynote`, `promo-film`, with their companion skills),
+and the communication skills (`explainer`, `release-note`). The bootstrap
 (`configure-project`) fits all of it to your project. Every component is listed in
 [docs/catalog.md](docs/catalog.md).
 
@@ -89,6 +90,25 @@ A single-skill install brings the skill, the skills and agents it references, th
 `qa-standards` module and (project-level) the core: persona, profile, hooks, rules. Dependencies are
 resolved from the skill text and [catalog.json](catalog.json). Details: [docs/installation.md](docs/installation.md).
 
+## Video and presentation skills
+
+Two utility skills make films, beside `demo-creator`'s QA demos: `cinematic-keynote` (a self-playing 3D
+keynote page, and its MP4 film with voice and subtitles) and `promo-film` (Remotion promo films with real
+product screens, and teaser trailers). Their companion skills come with them: the `threejs-*` pack and
+`video-director` are carried by the template (MIT, pinned to a commit); Remotion's agent skills are fetched at a
+pinned commit, because they declare no licence that allows a copy here.
+
+```bash
+python qa-harness-template/scripts/install.py --target /path/to/project --skill cinematic-keynote,promo-film
+python qa-harness-template/scripts/media_setup.py --target /path/to/project --smoke   # libraries, voices, a test render
+```
+
+`media_setup.py` installs what is missing (Playwright + Chromium, ffmpeg, edge-tts, video-director's Python
+packages, the fetched companions) and, with `--smoke`, renders real films to prove it (`--user` for user-level
+skills, `--check` to only report). Voices: a free one (edge-tts), a directed one on your own Google AI key
+(Gemini TTS, each take checked by a listener), or your own recordings. Details, licences and pins:
+[docs/media-toolchain.md](docs/media-toolchain.md).
+
 ## How it works — three layers
 - **Generic QA Brain** — `CLAUDE.md`, the skills, agents, hooks, rules, references. Identical for
   everyone; never edited per project.
@@ -130,7 +150,8 @@ a password into `PROJECT-PROFILE.md` (name the env var instead).
   PROJECT-PROFILE.md            the one file you fill in (§1–§18)
   PROJECT-PROFILE.example.md    worked example
   settings.json                 permissions + hook wiring
-  skills/                       41 skills incl. configure-project (bootstrap) and demo-creator
+  skills/                       41 skills incl. configure-project (bootstrap), demo-creator and the two film
+                                skills, plus vendored companion skills (threejs-*, video-director)
   agents/                       6 sub-agents incl. qa-verdict-auditor
   hooks/                        portable read-only enforcement + completion gate + memory rotation;
                                 run-hook.sh launches every Python hook and fails closed
@@ -141,7 +162,8 @@ a password into `PROJECT-PROFILE.md` (name the env var instead).
 .mcp.json.template              MCP servers (secrets as ${ENV})
 SETUP.md                        how to configure
 catalog.json                    component manifest (installer + validator)
-scripts/                        install.py, validate.py, hook-redteam/
+scripts/                        install.py, media_setup.py, companions.py, validate.py, check_deps.py,
+                                hook-redteam/
 docs/                           installation, configuration, integrations, usage, limitations,
                                 troubleshooting, upgrading, catalog, capability matrix, maintainers/
 ```
@@ -151,6 +173,7 @@ docs/                           installation, configuration, integrations, usage
 - [docs/configuration.md](docs/configuration.md) — every profile section and config variable, with safe example values
 - [docs/integrations.md](docs/integrations.md) — MCP servers, connectors, plugins, and alternatives
 - [docs/usage-examples.md](docs/usage-examples.md) — generic walkthroughs incl. the demo creator
+- [docs/media-toolchain.md](docs/media-toolchain.md) — the film skills: companions, libraries, voices, licences, pins
 - [docs/platforms-and-limitations.md](docs/platforms-and-limitations.md) — supported platforms, known limits
 - [docs/troubleshooting.md](docs/troubleshooting.md) · [docs/upgrading.md](docs/upgrading.md) · [docs/ci.md](docs/ci.md) — unattended runs
 - [docs/maintainers/before-after-2.1.md](docs/maintainers/before-after-2.1.md) — what the 2.1 backlog changed, measured before and after
@@ -173,7 +196,8 @@ docs/                           installation, configuration, integrations, usage
 An AI coding agent runtime (Claude Code for the full experience; see Runtime support), Node.js 18+,
 Python 3. **Under Claude Code the MCP servers are installed/configured for you by `/configure-project`**.
 GitHub/Jira are optional connectors. The demo creator additionally
-needs Playwright (installed into your project by its `setup.js`), ffmpeg and a TTS engine. Note:
+needs Playwright (installed into your project by its `setup.js`), ffmpeg and a TTS engine; the film skills
+need ffmpeg and Playwright too, installed by `scripts/media_setup.py`. Note:
 Claude Code shows a one-time trust prompt for project MCP servers, and newly added servers connect after
 a restart — these two steps are yours.
 

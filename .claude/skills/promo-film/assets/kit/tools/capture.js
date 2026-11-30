@@ -10,7 +10,7 @@
 //   await cap.shot('list', { table: page.locator('table'), add: page.getByRole('button', { name: 'Add' }) });
 //   await cap.close();
 //
-// Needs Playwright in this project:  npm i -D playwright  and  npx playwright install chromium
+// Needs Playwright in this project:  npm i -D playwright@1.59.1  and  npx playwright install chromium
 //
 // Privacy, before anything else: capture with an account made for it, never a real customer's. Sign in WITHOUT
 // showing a form (a session cookie or a token set in `before`), so no e-mail or password is ever on a frame, and
@@ -34,7 +34,7 @@ class Capture {
   /** Opens the page. before(context): set cookies or storage before the product loads (a silent sign-in). */
   async open(url, { before, reducedMotion = 'reduce' } = {}) {
     let chromium;
-    try { ({ chromium } = require('playwright')); } catch (e) { throw new Error('Playwright is not installed in this project: npm i -D playwright && npx playwright install chromium'); }
+    try { ({ chromium } = require('playwright')); } catch (e) { throw new Error('Playwright is not installed in this project: npm i -D playwright@1.59.1 && npx playwright install chromium'); }
     this.browser = await chromium.launch();
     this.ctx = await this.browser.newContext({ viewport: VIEW, deviceScaleFactor: 2, reducedMotion });
     // no scrollbars on a frame

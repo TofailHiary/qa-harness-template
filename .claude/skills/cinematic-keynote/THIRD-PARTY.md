@@ -18,7 +18,8 @@ A deck for a brand with its own typeface should replace the two font files and t
 
 - **The script format** (`<script type="text/markdown" id="talk">`) follows motion.md, a project for
   writing videos in Markdown. Only the text format is shared; no code from that project is included.
-  The `narration` key is this kit's own addition.
+  The `narration` key is this kit's own addition. Its npm package (version 0.0.1) is not installed or called:
+  tested on 2026-11-30, it does not start (an ES module import error).
 - **The film method** in `references/film.md` (the stance, the three decisions, the treatment table,
   the reading-time rule, the type floors, the loudness targets, the idea of a QA gate with stills) is
   distilled from the `video-director` skill, repository `win4r/video-director`, MIT licence. No file of
@@ -36,10 +37,14 @@ A deck for a brand with its own typeface should replace the two font files and t
 | Playwright with Chromium | `check-deck.mjs`, `render-film.mjs`, `check-env.mjs` | Apache 2.0. Installed by the user |
 | ffmpeg and ffprobe | `render-film.mjs`, `narrate.mjs`, `check-film.mjs` | LGPL or GPL depending on the build. Installed by the user. Films are encoded with its H.264 and AAC encoders |
 | edge-tts (Python) | `narrate.mjs` | Optional. It sends each line's text to Microsoft's online speech service and returns the sound: do not narrate text that must stay private, and check that service's terms before a commercial release. Recorded voice files need none of this |
+| Google AI: Gemini TTS and a listener model | `narrate.mjs --provider google` | Optional and paid, on the user's own key and account, under Google's terms for that account. Each line's text, and each take for the check, is sent to Google. The key is read from the environment and never written anywhere |
 
-## Not bundled: the companion skills
+## Not in this folder: the companion skills
 
-`references/companions.md` names outside skill sets this skill works with: the official Remotion agent
-skills (repository `remotion-dev/skills`) and the community pack `CloudAI-X/threejs-skills` (MIT). Neither is
-included here. They are installed separately by whoever wants them, under their own terms. Remotion itself
-has its own licence (free for individuals and for companies of up to three people, paid above that).
+`references/companions.md` names outside skill sets this skill works with. None of them is part of this
+skill's folder. The QA harness template carries two as pinned copies with their licences, next to this
+skill: the community pack `CloudAI-X/threejs-skills` (MIT) and `win4r/video-director` (MIT). The third, the
+official Remotion agent skills (`remotion-dev/skills`), declares no licence, so the template never copies
+it: `scripts/media_setup.py` downloads it from its source, at a pinned commit, on the user's machine.
+Remotion itself has its own licence (free for individuals and for companies of up to three people, paid
+above that).

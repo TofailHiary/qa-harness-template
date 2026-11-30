@@ -29,3 +29,10 @@ made-up product).
   Microsoft: check that service's terms before commercial use.
 - Any other speech, music or transcription service reached through a connector: under that service's
   terms, on the user's account.
+
+## Companion skills, not in this folder
+
+The QA harness template carries two outside skill sets next to this skill as pinned copies with their
+licences, the three.js pack `CloudAI-X/threejs-skills` (MIT) and `win4r/video-director` (MIT), and downloads
+a third, the official Remotion agent skills (`remotion-dev/skills`, no licence declared), from its source at
+a pinned commit on the user's machine. None of them is part of this skill's folder.

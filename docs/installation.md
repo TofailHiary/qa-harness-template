@@ -1,8 +1,8 @@
 # Installation
 
 Four supported shapes. All of them copy files from this template into the place Claude Code reads them;
-nothing is downloaded from anywhere else, and nothing in the template points at the machine it was
-written on.
+the installer downloads nothing, and nothing in the template points at the machine it was written on. The
+optional video toolchain (section 6) is the one step that downloads, and only when you run it.
 
 Prerequisites: Claude Code, Python 3 (for the installer, the hooks and the validator), Node.js 18+ (for
 the bundled HTTP MCP server, the memory-rotation hook and the `npx` MCP servers). Git is optional.
@@ -73,6 +73,24 @@ config generated from `.mcp.json.template` and your profile, its strongest read-
 skills where the runtime does not read `.claude/skills`. It prints what that runtime enforces and what stays
 advisory (the Claude Code hooks never run there). Details per runtime: `AGENTS.md` -> Per-runtime wiring.
 
+## 6. The video skills and their toolchain
+
+```bash
+python qa-harness-template/scripts/install.py --target /path/to/project --skill cinematic-keynote,promo-film
+python qa-harness-template/scripts/media_setup.py --target /path/to/project            # add --smoke to render test films
+python qa-harness-template/scripts/install.py --user --skill cinematic-keynote,promo-film && \
+  python qa-harness-template/scripts/media_setup.py --user                             # the same, user level
+```
+
+The installer copies the two film skills and the **companion skills** the template carries for them (the
+`threejs-*` pack and `video-director`, MIT, pinned in `catalog.json -> companions`), offline. `media_setup.py`
+then installs what cannot be copied: Remotion's agent skills, downloaded at their pinned commit (they declare no
+licence that allows a copy in the template), Playwright 1.59.1 + Chromium into the keynote skill's folder,
+ffmpeg (winget or brew), and edge-tts, numpy and Pillow (pip). `--check` only reports; `--smoke` renders a
+keynote film and a Remotion trailer in a scratch folder. Remotion itself is installed per film project by
+`npm install`. A same-named skill folder that the companion tool did not write is kept unless `--force`.
+Everything about it: [media-toolchain.md](media-toolchain.md).
+
 ## Preservation during install and upgrade
 
 The installer never overwrites `.claude/PROJECT-PROFILE.md`, `.claude/settings.json`,
@@ -88,6 +106,8 @@ overwrites the preserved files too. See [upgrading.md](upgrading.md).
 - No globally installed package is assumed: MCP servers run through `npx -y`, the bundled HTTP server
   uses Node built-ins, the hooks use the Python standard library, the demo creator installs Playwright
   into the project with its own `setup.js`.
+- The film skills' libraries are installed only by `scripts/media_setup.py`, which you run on purpose; their
+  companion skills are pinned to commits in `catalog.json`, never to a branch.
 - Optional services (Postman, Jira, GitHub, Prod-DB, SSH, a project MCP server, plugins) are off until
   you turn them on, and every skill says what it skips when they are off.
 
